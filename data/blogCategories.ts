@@ -30,11 +30,6 @@ export const blogCategories: ReadonlyArray<{
     label: "\uB9C8\uC74C\uACF5\uBD80",
     description: "Gentle practices for emotional grounding.",
   },
-  {
-    slug: "busan-travel",
-    label: "\uBD80\uC0B0 \uC5EC\uD589",
-    description: "Car-free Busan routes, coastal days, and local travel notes.",
-  },
 ];
 
 export function getCategoryMeta(category: BlogCategory) {

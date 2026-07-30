@@ -128,16 +128,6 @@ const CATEGORY_CONFIG: Record<BlogCategory, RecommendationConfig> = {
       SERVICE_MAP.birthCodeReport,
     ],
   },
-  "busan-travel": {
-    heading: ["부산 여행 전", "내 마음의 흐름도 함께 점검하고 싶다면"],
-    body: ["혼자 걷는 하루, 데이트 코스, 다시 가고 싶은 장소까지", "지금의 감정에 맞는 리딩으로 정리해볼 수 있습니다."],
-    ctaLabel: "리딩 보러 가기",
-    items: [
-      SERVICE_MAP.emotionClearing,
-      SERVICE_MAP.flowReading,
-      SERVICE_MAP.relationshipFlow,
-    ],
-  },
 };
 
 const SIGNAL_ITEM_OVERRIDES: Array<{

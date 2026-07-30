@@ -3,7 +3,7 @@ import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
-import { blogCategories, isBlogCategory } from "@/data/blogCategories";
+import { isBlogCategory } from "@/data/blogCategories";
 import type {
   BlogCategory,
   BlogPost,
@@ -185,7 +185,13 @@ async function readCategoryPosts(category: BlogCategory) {
 
 async function readAllPosts() {
   const posts = await Promise.all(
-    blogCategories.map((category) => readCategoryPosts(category.slug)),
+    ([
+      "romance-reunion",
+      "psychology-code",
+      "attraction-self-esteem",
+      "level-up-self-development",
+      "mind-study",
+    ] as const).map((category) => readCategoryPosts(category)),
   );
 
   return posts

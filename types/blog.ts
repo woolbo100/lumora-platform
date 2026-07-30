@@ -3,8 +3,7 @@ export type BlogCategory =
   | "psychology-code"
   | "attraction-self-esteem"
   | "level-up-self-development"
-  | "mind-study"
-  | "busan-travel";
+  | "mind-study";
 
 export type BlogPostStatus = "draft" | "published";
 

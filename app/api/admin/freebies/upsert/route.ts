@@ -1,5 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/admin-auth";
+import { notifyIndexNow } from "@/lib/indexnow";
 import { supabaseRestRequest } from "@/lib/supabase";
 
 export async function POST(request: Request) {
@@ -43,6 +45,12 @@ export async function POST(request: Request) {
       });
       if (!res.ok) throw new Error(`DB 생성 실패 (${res.status})`);
     }
+
+    revalidatePath("/freebies");
+    revalidatePath("/sitemap.xml");
+    after(async () => {
+      await notifyIndexNow(["/freebies"]);
+    });
 
     return NextResponse.json({ success: true });
 

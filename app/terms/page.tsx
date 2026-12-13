@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/terms",
+  },
+};
+
 import { PolicyPage } from "@/components/shared/PolicyPage";
 
 const sections = [

@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/emotion",
+  },
+};
+
 import Link from "next/link";
 
 import { GlassPanel } from "@/components/shared/GlassPanel";

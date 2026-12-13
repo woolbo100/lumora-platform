@@ -4,11 +4,14 @@ import { ServiceHubContent } from "@/components/shared/ServiceHubContent";
 import { ServiceHubHero } from "@/components/shared/ServiceHubHero";
 import { serviceHubContent } from "@/lib/service-hub-content";
 
-export const metadata: Metadata = {
+import { createPublicPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPublicPageMetadata({
   title: "에겐 vs 테토녀 테스트 | 20문항으로 알아보는 연애 본능 테스트",
   description:
     "20문항으로 나의 연애 성향을 알아보는 에겐 vs 테토녀 테스트. 간단한 선택형 질문과 직관적인 결과, 공유 기능까지 한 번에 확인해보세요.",
-};
+  path: "/egen-vs-teto",
+});
 
 export default function EgenVsTetoPage() {
   return (

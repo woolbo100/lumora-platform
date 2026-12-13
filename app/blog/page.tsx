@@ -7,21 +7,14 @@ import { GlassPanel } from "@/components/shared/GlassPanel";
 import { listBlogPosts } from "@/lib/blog-posts";
 import type { BlogCategory } from "@/types/blog";
 
-export const metadata: Metadata = {
+import { createPublicPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPublicPageMetadata({
   title: "Blog | LUMORA",
   description:
-    "루모라의 블로그 글을 마크다운 기반으로 카테고리별 탐색할 수 있는 페이지입니다.",
-  alternates: {
-    canonical: "/blog",
-  },
-  openGraph: {
-    title: "Blog | LUMORA",
-    description:
-      "루모라의 블로그 글을 마크다운 기반으로 카테고리별 탐색할 수 있는 페이지입니다.",
-    type: "website",
-    url: "https://lumoracode.kr/blog",
-  },
-};
+    "연애 심리, 애착 유형, 재회 흐름, 자존감과 매력 에너지를 깊이 있게 풀어내는 루모라 공식 칼럼입니다.",
+  path: "/blog",
+});
 
 type BlogPageProps = {
   searchParams: Promise<{ category?: string | string[] }>;

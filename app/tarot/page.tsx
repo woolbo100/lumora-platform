@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/tarot",
+  },
+};
+
 import Image from "next/image";
 import Link from "next/link";
 

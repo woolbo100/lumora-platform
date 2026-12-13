@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import { NOINDEX_METADATA } from "@/lib/seo";
+
+export const metadata: Metadata = NOINDEX_METADATA;
+
 import { RelationshipPatternExperience } from "@/components/relationship-pattern/RelationshipPatternExperience";
 
 export default function RelationshipPatternTestPage() {

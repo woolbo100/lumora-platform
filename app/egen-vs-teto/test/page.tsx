@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "에겐 vs 테토녀 테스트 | 20문항으로 알아보는 연애 본능 테스트",
   description:
     "20문항으로 나의 연애 본능과 연애 성향을 확인해보세요. 에겐형, 테토녀형, 혼합형 중 어떤 결에 가까운지 직관적으로 보여드립니다.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function EgenVsTetoTestPage() {

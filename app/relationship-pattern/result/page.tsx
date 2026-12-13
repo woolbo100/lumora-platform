@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import { NOINDEX_METADATA } from "@/lib/seo";
+
+export const metadata: Metadata = NOINDEX_METADATA;
+
 import { RelationshipPatternResultPanel } from "@/components/relationship-pattern/RelationshipPatternResultPanel";
 import { type RelationshipPatternType } from "@/types/relationshipPattern";
 

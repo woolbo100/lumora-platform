@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   title: "블로그 글쓰기 | LUMORA",
   description:
     "AI 보조 초안을 생성하고 검토한 뒤, Supabase posts 테이블에 임시저장 또는 발행할 수 있습니다.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 type BlogWritePageProps = {

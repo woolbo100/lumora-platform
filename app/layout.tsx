@@ -8,22 +8,36 @@ import KakaoInit from "@/components/shared/KakaoInit";
 
 import "./globals.css";
 
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lumoracode.kr"),
+  metadataBase: new URL(SITE_URL),
   title: "LUMORA | 마음 코드 해석 플랫폼",
   description:
     "타로리딩, 애착유형 분석, 관계 흐름 해석과 감정 해석을 통해 내 마음의 패턴을 읽어주는 루모라 플랫폼입니다.",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "LUMORA | 마음 코드 해석 플랫폼",
     description:
       "타로리딩, 애착유형 분석, 관계 흐름 해석과 감정 해석을 통해 내 마음의 패턴을 읽어주는 루모라 플랫폼입니다.",
-    url: "https://lumoracode.kr",
-    siteName: "LUMORA",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     type: "website",
     locale: "ko_KR",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1456,
+        height: 816,
+        alt: "LUMORA | 마음 코드 해석 플랫폼",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "LUMORA | 마음 코드 해석 플랫폼",
+    description:
+      "타로리딩, 애착유형 분석, 관계 흐름 해석과 감정 해석을 통해 내 마음의 패턴을 읽어주는 루모라 플랫폼입니다.",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   title: "블로그 글 수정 | LUMORA",
   description:
     "기존 블로그 글을 수정하고, 필요하면 AI 보조 초안을 다시 생성해 반영할 수 있습니다.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 type BlogEditPageProps = {

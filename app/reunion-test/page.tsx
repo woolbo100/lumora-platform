@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/reunion-test",
+  },
+};
+
 import Link from "next/link";
 
 import { ServiceHubContent } from "@/components/shared/ServiceHubContent";

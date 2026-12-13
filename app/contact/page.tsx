@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PolicyPage } from "@/components/shared/PolicyPage";
+import { createPublicPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPublicPageMetadata({
+  title: "문의하기 | LUMORA",
+  description: "LUMORA 서비스 이용 문의 및 제휴 안내 페이지입니다.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

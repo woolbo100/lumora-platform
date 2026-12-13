@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import { NOINDEX_METADATA } from "@/lib/seo";
+
+export const metadata: Metadata = NOINDEX_METADATA;
+
 import { AttachmentCodeExperience } from "@/components/attachment-code/AttachmentCodeExperience";
 
 export default function AttachmentCodeTestPage() {

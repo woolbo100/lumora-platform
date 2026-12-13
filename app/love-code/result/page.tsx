@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import { NOINDEX_METADATA } from "@/lib/seo";
+
+export const metadata: Metadata = NOINDEX_METADATA;
+
 import { LoveCodeResultPanel } from "@/components/love-code/LoveCodeResultPanel";
 import { calculateLoveCodeResult, validateLoveCodeInput } from "@/lib/loveCodeCalculator";
 import {

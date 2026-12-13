@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/relationship-pattern",
+  },
+};
+
 import { ServiceHubContent } from "@/components/shared/ServiceHubContent";
 import { ServiceHubHero } from "@/components/shared/ServiceHubHero";
 import { serviceHubContent } from "@/lib/service-hub-content";

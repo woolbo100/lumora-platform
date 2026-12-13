@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import { GlassPanel } from "@/components/shared/GlassPanel";
+import { createPublicPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPublicPageMetadata({
+  title: "LUMORA 소개 | 감정과 관계를 이해하는 마음 코드 플랫폼",
+  description:
+    "LUMORA는 타로 리딩, 애착유형 분석, 연애패턴 코드, 재회 가능성 테스트 등 심리 기반 도구로 감정과 관계의 흐름을 깊이 이해하도록 돕는 플랫폼입니다.",
+  path: "/about",
+});
 
 const introductionParagraphs = [
   "LUMORA는 감정과 관계, 그리고 내면의 흐름을 이해하기 위한 심리 기반 해석 플랫폼입니다.",

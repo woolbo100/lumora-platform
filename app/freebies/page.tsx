@@ -3,10 +3,14 @@ import { GlassPanel } from "@/components/shared/GlassPanel";
 import { supabaseRestRequest } from "@/lib/supabase";
 import { FreebieListClient } from "./FreebieListClient";
 
-export const metadata: Metadata = {
+import { createPublicPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPublicPageMetadata({
   title: "무료 PDF 자료실 | LUMORA",
-  description: "루모라에서 제공하는 특별한 무료 PDF 자료들을 만나보세요. 이메일만 입력하면 즉시 다운로드 가능합니다.",
-};
+  description:
+    "루모라에서 제공하는 특별한 무료 PDF 자료들을 만나보세요. 이메일만 입력하면 즉시 다운로드 가능합니다.",
+  path: "/freebies",
+});
 
 type Freebie = {
   id: string;

@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import { NOINDEX_METADATA } from "@/lib/seo";
+
+export const metadata: Metadata = NOINDEX_METADATA;
+
 import { SajuResultClient } from "@/components/saju/SajuResultClient";
 
 type SajuResultPageProps = {

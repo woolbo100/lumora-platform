@@ -9,6 +9,7 @@ import {
   listRelatedBlogPosts,
 } from "@/lib/blog-posts";
 import { getRecommendedLeadMagnetSlug } from "@/lib/lead-magnet-recommend";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -40,6 +41,7 @@ export async function generateMetadata(
 
   const description =
     post.metaDescription?.trim() || post.summary?.trim() || getBlogExcerpt(post.content);
+  const ogImage = post.imageUrl?.trim() || DEFAULT_OG_IMAGE;
 
   return {
     title: `${post.title} | LUMORA`,
@@ -51,12 +53,21 @@ export async function generateMetadata(
       title: `${post.title} | LUMORA`,
       description,
       type: "article",
-      url: `https://lumoracode.kr/blog/${post.slug}`,
+      siteName: SITE_NAME,
+      locale: "ko_KR",
+      url: `${SITE_URL}/blog/${post.slug}`,
+      images: [
+        {
+          url: ogImage,
+          alt: post.imageAltText?.trim() || post.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: `${post.title} | LUMORA`,
       description,
+      images: [ogImage],
     },
   };
 }

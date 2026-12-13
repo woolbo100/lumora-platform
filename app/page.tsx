@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { HeroSplineScene } from "@/components/home/HeroSplineScene";
 import { AdBanner } from "@/components/AdBanner";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { ServiceCard } from "@/components/shared/ServiceCard";
 import { services } from "@/data/services";
+import { createPublicPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPublicPageMetadata({
+  title: "LUMORA | 마음 코드 해석 플랫폼",
+  description:
+    "타로리딩, 애착유형 분석, 관계 흐름 해석과 감정 해석을 통해 내 마음의 패턴을 읽어주는 루모라 플랫폼입니다.",
+  path: "/",
+});
 
 export default function Home() {
   const serviceItems = services.filter((service) => service.type === "service");
@@ -23,7 +32,7 @@ export default function Home() {
               AURA · LIGHT · ENERGY
             </p>
             <div className="space-y-4">
-              <h2 className="font-display text-[var(--foreground)] [text-shadow:0_0_30px_rgba(255,210,245,0.12)]">
+              <h1 className="font-display text-[var(--foreground)] [text-shadow:0_0_30px_rgba(255,210,245,0.12)]">
                 <span className="inline-block text-6xl bg-[linear-gradient(to_right,#6d28d9_0%,#c4b5fd_25%,#fff_50%,#c4b5fd_75%,#6d28d9_100%)] bg-clip-text font-bold tracking-[0.1em] text-transparent bg-[length:200%_auto] [animation:lumoraShimmer_10s_linear_infinite] leading-tight sm:text-7xl lg:text-8xl">
                   LUMORA
                 </span>
@@ -31,7 +40,7 @@ export default function Home() {
                 <span className="inline-block mt-2 break-keep text-[1.75rem] font-medium tracking-tighter opacity-95 leading-[1.2] sm:text-6xl lg:text-6xl">
                   보이지 않는 끌림의 구조
                 </span>
-              </h2>
+              </h1>
               <p className="break-keep text-lg font-medium whitespace-pre-line text-[var(--color-secondary)] sm:text-3xl">
                 {"루모라, 아우라와 빛이 만나는 지점\n당신의 마음을 읽고 흐름을 비추는 공간"}
               </p>

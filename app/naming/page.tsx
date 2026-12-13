@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/naming",
+  },
+};
+
 import Link from "next/link";
 
 import { NamingHero } from "@/components/naming/NamingHero";

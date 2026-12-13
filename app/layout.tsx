@@ -12,8 +12,19 @@ import "./globals.css";
 
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
+const naverVerification =
+  process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION?.trim() ||
+  "90c5e49804ab90e2b00f7c951709cc49cdf0997b";
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
+const verificationOther: Record<string, string> = {};
+if (naverVerification) verificationOther["naver-site-verification"] = naverVerification;
+if (bingVerification) verificationOther["msvalidate.01"] = bingVerification;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  ...(Object.keys(verificationOther).length > 0
+    ? { verification: { other: verificationOther } }
+    : {}),
   alternates: {
     types: {
       "application/rss+xml": `${SITE_URL}/rss.xml`,

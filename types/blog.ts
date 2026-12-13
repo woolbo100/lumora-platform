@@ -13,6 +13,7 @@ export type BlogPost = {
   category: BlogCategory;
   tags?: string[];
   status: BlogPostStatus;
+  seoIndexable?: boolean;
   summary?: string | null;
   metaDescription?: string | null;
   imageAltText?: string | null;

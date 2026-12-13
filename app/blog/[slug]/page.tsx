@@ -24,7 +24,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export async function generateMetadata(
   { params }: Omit<BlogPostPageProps, "searchParams">,
@@ -49,6 +49,14 @@ export async function generateMetadata(
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
+    ...(post.seoIndexable === false
+      ? {
+          robots: {
+            index: false,
+            follow: false,
+          },
+        }
+      : {}),
     openGraph: {
       title: `${post.title} | LUMORA`,
       description,

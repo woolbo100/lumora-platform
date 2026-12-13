@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 
-import { listBlogPosts } from "@/lib/blog-posts";
+import { listIndexableBlogPosts } from "@/lib/blog-posts";
 import { SITE_URL } from "@/lib/seo";
+
+export const revalidate = 3600;
 
 const staticPublicRoutes: ReadonlyArray<{
   path: string;
@@ -30,28 +32,26 @@ const staticPublicRoutes: ReadonlyArray<{
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
-
   const staticRoutes = staticPublicRoutes.map(
     ({ path, changeFrequency, priority }) => ({
       url: new URL(path, SITE_URL).toString(),
-      lastModified,
       changeFrequency,
       priority,
     }),
   );
 
-  const publishedPosts = await listBlogPosts();
+  const publishedPosts = await listIndexableBlogPosts();
   const seenUrls = new Set(staticRoutes.map((item) => item.url));
 
   const blogRoutes: MetadataRoute.Sitemap = [];
   for (const post of publishedPosts) {
-    const url = new URL(`/blog/${post.slug}`, SITE_URL).toString();
+    const url = new URL(`/blog/${encodeURIComponent(post.slug)}`, SITE_URL).toString();
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
+    const modDate = post.updatedAt ?? post.publishedAt;
     blogRoutes.push({
       url,
-      lastModified: new Date(post.updatedAt ?? post.publishedAt),
+      ...(modDate ? { lastModified: new Date(modDate) } : {}),
       changeFrequency: "monthly",
       priority: 0.7,
     });

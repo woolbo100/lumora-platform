@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  outputFileTracingIncludes: {
+    "/sitemap.xml": ["./content/blog/**/*"],
+    "/rss.xml": ["./content/blog/**/*"],
+  },
 };
 
 export default nextConfig;

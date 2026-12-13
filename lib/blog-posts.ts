@@ -30,6 +30,8 @@ type BlogFileFrontmatter = {
   date?: string;
   updatedAt?: string;
   status?: string;
+  seoIndexable?: string;
+  noindex?: string;
   aiGenerated?: string;
   leadMagnetSlug?: string;
 };
@@ -138,12 +140,18 @@ async function readPostFile(filePath: string, fallbackCategory: BlogCategory) {
     new Date(0).toISOString();
   const updatedAt = frontmatter.updatedAt?.trim() || null;
 
+  const rawIndexable = frontmatter.seoIndexable?.trim().toLowerCase();
+  const rawNoindex = frontmatter.noindex?.trim().toLowerCase();
+  const seoIndexable =
+    rawIndexable === "false" || rawNoindex === "true" ? false : true;
+
   return {
     slug,
     title,
     category,
     tags: parseTags(frontmatter.tags),
     status: resolvePostStatus(frontmatter.status),
+    seoIndexable,
     summary: frontmatter.summary?.trim() || frontmatter.excerpt?.trim() || null,
     metaDescription:
       frontmatter.metaDescription?.trim() || frontmatter.seo_keyword?.trim() || null,
@@ -214,6 +222,11 @@ export async function listBlogPosts(
       (left, right) =>
         new Date(right.publishedAt).getTime() - new Date(left.publishedAt).getTime(),
     );
+}
+
+export async function listIndexableBlogPosts(category?: BlogCategory) {
+  const posts = await listBlogPosts(category);
+  return posts.filter((post) => post.seoIndexable !== false);
 }
 
 export async function getBlogPostBySlug(

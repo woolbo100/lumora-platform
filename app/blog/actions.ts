@@ -96,6 +96,8 @@ export async function createBlogPostAction(formData: FormData) {
 
   revalidatePath("/blog");
   revalidatePath(`/blog/${postSlug}`);
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/rss.xml");
 
   if (status === "published") {
     redirect(`/blog/${postSlug}?created=1`);

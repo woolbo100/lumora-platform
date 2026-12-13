@@ -70,10 +70,8 @@ export function BlogBaekdohwaCta({ postSlug, cta }: BlogBaekdohwaCtaProps) {
 
   return (
     <div ref={containerRef}>
-      <GlassPanel className="relative overflow-hidden border-[#e7d4ff]/20 bg-[linear-gradient(145deg,rgba(43,27,74,0.72),rgba(18,15,35,0.88))] p-6 sm:p-8 lg:p-10">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(232,201,155,0.16),transparent_36%),radial-gradient(circle_at_bottom_left,rgba(168,121,255,0.18),transparent_36%)]" />
-
-        <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <GlassPanel className="p-6 sm:p-8 lg:p-10">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           {cta.productImageUrl ? (
             <div className="mx-auto w-full max-w-[220px] shrink-0 overflow-hidden rounded-2xl border border-white/12 bg-white/5 shadow-lg md:mx-0 md:w-44">
               <img

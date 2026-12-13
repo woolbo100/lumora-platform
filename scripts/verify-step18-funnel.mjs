@@ -42,6 +42,8 @@ const allTests = [
 ];
 
 assert.equal(allTests.length, 12, "Must cover all 12 tests");
+assert.equal("birok" in funnel.BAEKDOHWA_PRODUCTS, false, "birok must be excluded from BAEKDOHWA_PRODUCTS");
+assert.equal(funnel.VALID_BAEKDOHWA_PATHS.has("/birok"), false, "/birok must be excluded from VALID_BAEKDOHWA_PATHS");
 assert.equal(funnel.BAEKDOHWA_PRODUCTS["reunion-secret"].name, "재회비방");
 assert.equal(funnel.BAEKDOHWA_PRODUCTS["abundance-secret"].name, "풍요비책");
 assert.equal(funnel.BAEKDOHWA_PRODUCTS["love-reunion-bundle"].name, "연애·재회 비급 세트");
@@ -55,8 +57,14 @@ for (const checkFile of [
   assert.equal(txt.includes("재회비첩"), false, `Old product name 재회비첩 found in ${checkFile}`);
   assert.equal(txt.includes("풍요비첩"), false, `Old product name 풍요비첩 found in ${checkFile}`);
 }
+const omittedTests = new Set(["dream", "emotion"]);
 for (const testKey of allTests) {
   const cfg = funnel.resolveTestResultCta(testKey);
+  if (omittedTests.has(testKey)) {
+    assert.equal(cfg, null, `Expected CTA omitted for ${testKey}`);
+    continue;
+  }
+  assert.ok(cfg, `Expected CTA config for ${testKey}`);
   const url = new URL(
     funnel.buildBaekdohwaUrl({
       productKey: cfg.primaryProductKey,
@@ -67,6 +75,7 @@ for (const testKey of allTests) {
   );
   assert.equal(url.origin, "https://www.baekdohwa.com");
   assert.ok(funnel.VALID_BAEKDOHWA_PATHS.has(url.pathname), `Invalid path: ${url.pathname}`);
+  assert.notEqual(url.pathname, "/birok");
   assert.equal(url.searchParams.get("utm_source"), "lumora");
   assert.equal(url.searchParams.get("utm_medium"), "test_result");
   assert.equal(url.searchParams.get("utm_campaign"), cfg.campaign);
@@ -79,11 +88,15 @@ for (const testKey of allTests) {
   ]);
 }
 
-// 1-b. 타로 6개 카테고리별 맞춤 매칭 검증
+// 1-b. 타로 6개 카테고리별 맞춤 매칭 검증 (inner-self, daily-message는 생략)
 const tarotCats = ["love", "money", "relationship", "career", "inner-self", "daily-message"];
 for (const cat of tarotCats) {
   const cfg = funnel.resolveTestResultCta("tarot", { tarotCategory: cat });
-  assert.ok(funnel.BAEKDOHWA_PRODUCTS[cfg.primaryProductKey].isActive);
+  if (cat === "inner-self" || cat === "daily-message") {
+    assert.equal(cfg, null, `Expected tarot ${cat} CTA omitted`);
+  } else {
+    assert.ok(cfg && funnel.BAEKDOHWA_PRODUCTS[cfg.primaryProductKey].isActive);
+  }
 }
 
 // 2. 블로그 12종 무료 테스트 추천 후보 전체 지원 검증
@@ -110,6 +123,14 @@ for (const sample of sensitiveSamples) {
 }
 
 // 4. 비공식/미판매 URL 차단 및 공식 URL UTM 정규화 검증
+assert.equal(
+  funnel.normalizeBaekdohwaExternalUrl("https://www.baekdohwa.com/birok", {
+    medium: "blog",
+    campaign: "lead_magnet_test",
+    content: "post-1",
+  }),
+  null,
+);
 assert.equal(
   funnel.normalizeBaekdohwaExternalUrl("https://www.baekdohwa.com/reports/non-existent", {
     medium: "blog",

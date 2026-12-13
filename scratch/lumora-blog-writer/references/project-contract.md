@@ -43,16 +43,16 @@
 
 - `recommendedTests`: 주제와 맞는 무료 테스트 1~3개 대괄호 목록 (`saju`, `naming`, `love-code`, `egen-vs-teto`, `aura-code`, `tarot`, `attachment-code`, `relationship-pattern`, `reunion-test`, `attraction-code`, `dream`, `emotion` 중 선택)
 - `leadMagnetSlug`: 무료 전자책 슬러그 (`reunion-sns-kakao-strategy`, `love-pattern-attachment-self-check`, `magnetic-woman-attraction-capital` 중 선택)
-- `baekdohwaProduct`: 백도화 상품 키 (`baekdohwa-report`, `abundance-report`, `premium-compatibility-report`, `seoncheon-code-bigi`, `love-secret`, `reunion-secret`, `abundance-secret`, `love-reunion-bundle`, `birok` 중 선택, 관련성 낮으면 `none`)
+- `baekdohwaProduct`: 백도화 판매 상품 키 (`baekdohwa-report`, `abundance-report`, `premium-compatibility-report`, `seoncheon-code-bigi`, `love-secret`, `reunion-secret`, `abundance-secret`, `love-reunion-bundle` 중 선택, 적합한 상품이 없거나 관련성 낮으면 `none`. `birok`은 전면 제외)
 - `baekdohwaCtaTitle`: 문제 공감 → 통찰 흐름의 맞춤형 CTA 제목
 - `baekdohwaCtaDescription`: 독자 상황 공감 및 상품 가치 설명 (공포 마케팅·보장 단정 금지)
 - `baekdohwaCtaButton`: 자연스러운 행동 유도 버튼 문구
 - `baekdohwaCampaign`: `blog_` 접두사의 안정적인 캠페인 식별자 (예: `blog_reunion_cta`)
 
-### 백도화 공식 목적지 및 UTM 계약 (Skill v1.1.0-step18)
+### 백도화 공식 목적지 및 UTM 계약 (Skill v1.2.0-step18)
 
 - 공식 도메인: `https://www.baekdohwa.com`
-- 허용 경로 및 공식 상품명(9종):
+- 허용 경로 및 공식 판매 상품명(8종, 비록 `/birok` 전면 제외):
   - `/reports/baekdohwa-report` (선천코드 연애 리포트)
   - `/reports/abundance-report` (선천코드 풍요 리포트)
   - `/reports/premium-compatibility-report` (프리미엄 궁합 리포트)
@@ -61,7 +61,6 @@
   - `/reports/reunion-secret` (재회비방)
   - `/reports/abundance-secret` (풍요비책)
   - `/reports/love-reunion-bundle` (연애·재회 비급 세트)
-  - `/birok` (백도화 비록)
 - UTM 규격: `utm_source=lumora&utm_medium=blog&utm_campaign=<캠페인>&utm_content=<게시글-slug>` (`test_result`와 혼합 금지)
 - 금지 사항: 존재하지 않거나 미판매 상품 추천 금지, 가격 하드코딩 금지, 자명스쿨 연결·언급 금지, 이름·생년월일·꿈/감정 원문 등 민감 개인정보 URL 전달 금지.
 

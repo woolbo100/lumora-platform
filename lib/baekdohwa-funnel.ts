@@ -10,8 +10,7 @@ export type BaekdohwaProductKey =
   | "love-secret"
   | "reunion-secret"
   | "abundance-secret"
-  | "love-reunion-bundle"
-  | "birok";
+  | "love-reunion-bundle";
 
 export type LumoraTestKey =
   | "saju"
@@ -35,12 +34,12 @@ export type BaekdohwaProduct = {
   shortLabel: string;
   path: string;
   imageUrl?: string;
-  kind: "report" | "ebook" | "bundle" | "birok";
+  kind: "report" | "ebook" | "bundle";
   isActive: boolean;
 };
 
 /**
- * 백도화 실제 운영 상품 카탈로그 (HTTP 200 및 판매 상태 검증 완료)
+ * 백도화 실제 구매 가능 상품 카탈로그 (비록 제외, 판매 페이지 검증 완료)
  * 가격은 하드코딩하지 않습니다.
  */
 export const BAEKDOHWA_PRODUCTS: Record<BaekdohwaProductKey, BaekdohwaProduct> = {
@@ -111,14 +110,6 @@ export const BAEKDOHWA_PRODUCTS: Record<BaekdohwaProductKey, BaekdohwaProduct> =
     kind: "bundle",
     isActive: true,
   },
-  birok: {
-    key: "birok",
-    name: "백도화 비록",
-    shortLabel: "백도화 비록",
-    path: "/birok",
-    kind: "birok",
-    isActive: true,
-  },
 };
 
 export const VALID_BAEKDOHWA_PATHS = new Set<string>(
@@ -146,9 +137,8 @@ function sanitizeUtmValue(value: string): string {
 
 /**
  * 백도화 STEP 17 연동 규격에 맞춘 안전한 UTM 링크 생성기
- * - 허용된 공식 상품 경로만 사용
+ * - 판매 상품 8종 공식 경로만 허용 (비록 제외)
  * - 오직 utm_source, utm_medium, utm_campaign, utm_content 4개 공개 식별자만 전달
- * - 개인 테스트 응답, 이름, 생년월일, 현재 페이지 쿼리 등은 절대 포함하지 않음
  */
 export function buildBaekdohwaUrl(params: {
   productKey: BaekdohwaProductKey;
@@ -172,8 +162,7 @@ export function buildBaekdohwaUrl(params: {
 
 /**
  * 기존 DB(lead_magnets.related_url 등)에 저장된 백도화 URL을 검증하고
- * STEP 17 UTM 규격만 깔끔하게 입혀 반환합니다.
- * 허용되지 않은 외부 도메인이나 존재하지 않는 경로는 null을 반환합니다.
+ * 판매 상품 8종에 한해 STEP 17 UTM 규격을 입혀 반환합니다.
  */
 export function normalizeBaekdohwaExternalUrl(
   rawUrl: string | null | undefined,
@@ -220,7 +209,7 @@ export function normalizeBaekdohwaExternalUrl(
 export type TestResultCtaConfig = {
   testKey: LumoraTestKey;
   primaryProductKey: BaekdohwaProductKey;
-  secondaryProductKey: BaekdohwaProductKey;
+  secondaryProductKey?: BaekdohwaProductKey;
   campaign: string;
   eyebrow: string;
   title: string;
@@ -231,10 +220,11 @@ export type TestResultCtaConfig = {
 };
 
 /**
- * 무료 테스트 12종별 백도화 CTA 중앙 설정
- * 카피 구조: 문제 공감 -> 반복 패턴 통찰 -> 더 깊은 자기이해 -> 자연스러운 행동 유도
+ * 무료 테스트 12종별 백도화 상품 CTA 중앙 설정
+ * - 비록 전면 제외
+ * - 직접 관련 상품이 없는 테스트(dream, emotion)는 null(CTA 생략)
  */
-export const TEST_RESULT_CTA_MAP: Record<LumoraTestKey, TestResultCtaConfig> = {
+export const TEST_RESULT_CTA_MAP: Record<LumoraTestKey, TestResultCtaConfig | null> = {
   saju: {
     testKey: "saju",
     primaryProductKey: "seoncheon-code-bigi",
@@ -252,7 +242,6 @@ export const TEST_RESULT_CTA_MAP: Record<LumoraTestKey, TestResultCtaConfig> = {
   naming: {
     testKey: "naming",
     primaryProductKey: "seoncheon-code-bigi",
-    secondaryProductKey: "birok",
     campaign: "naming_test_cta",
     eyebrow: "BAEKDOHWA · 타고난 결의 확장",
     title: "이름에 담긴 인상 너머, 나의 본래 기질 구조까지 연결해보세요",
@@ -261,7 +250,6 @@ export const TEST_RESULT_CTA_MAP: Record<LumoraTestKey, TestResultCtaConfig> = {
     valueDescription:
       "선천코드 비기는 겉으로 드러나는 이미지뿐만 아니라 내면의 기질과 흐름의 결을 입체적으로 이해할 수 있도록 돕는 심화 가이드입니다.",
     buttonLabel: "선천코드 비기 살펴보기",
-    secondaryLabel: "백도화 비록 읽어보기",
   },
   "love-code": {
     testKey: "love-code",
@@ -294,7 +282,6 @@ export const TEST_RESULT_CTA_MAP: Record<LumoraTestKey, TestResultCtaConfig> = {
   "aura-code": {
     testKey: "aura-code",
     primaryProductKey: "seoncheon-code-bigi",
-    secondaryProductKey: "birok",
     campaign: "aura_code_test_cta",
     eyebrow: "BAEKDOHWA · 에너지와 기질",
     title: "나의 오라와 분위기가 어디에서 비롯되는지 뿌리부터 이해해보세요",
@@ -303,21 +290,18 @@ export const TEST_RESULT_CTA_MAP: Record<LumoraTestKey, TestResultCtaConfig> = {
     valueDescription:
       "선천코드 비기를 통해 지금의 오라가 가장 편안하게 빛나는 환경과, 에너지를 소모하지 않고 나를 지키는 기준을 함께 정리할 수 있습니다.",
     buttonLabel: "선천코드 비기 알아보기",
-    secondaryLabel: "백도화 비록 읽어보기",
   },
   tarot: {
     testKey: "tarot",
     primaryProductKey: "baekdohwa-report",
-    secondaryProductKey: "birok",
     campaign: "tarot_test_cta",
     eyebrow: "BAEKDOHWA · 리딩 이후의 정리",
     title: "카드가 비춘 지금의 흐름을 내 삶의 구조와 연결해보고 싶다면",
     empathy:
       "타로 카드는 지금 이 순간의 감정과 상황을 선명하게 비춰주지만, 비슷한 고민이 반복된다면 그 아래 깔린 나의 패턴을 함께 볼 필요가 있습니다.",
     valueDescription:
-      "백도화의 심층 리포트와 비록은 일시적인 감정 해소를 넘어, 관계와 선택의 기준을 스스로 세울 수 있도록 돕습니다.",
+      "선천코드 연애 리포트는 일시적인 감정 해소를 넘어, 관계와 선택의 기준을 스스로 세울 수 있도록 돕습니다.",
     buttonLabel: "선천코드 연애 리포트 보기",
-    secondaryLabel: "백도화 비록 읽어보기",
   },
   "attachment-code": {
     testKey: "attachment-code",
@@ -371,52 +355,28 @@ export const TEST_RESULT_CTA_MAP: Record<LumoraTestKey, TestResultCtaConfig> = {
     empathy:
       "내 매력의 결을 알았더라도, 정작 좋아하는 사람 앞에서는 긴장하거나 과하게 맞추느라 본래의 여유를 잃어버리기 쉽습니다.",
     valueDescription:
-      "연애비급은 관계 안에서 나의 매력이 흐려지지 않도록 지키는 대화의 온도, 거리감, 자기중심의 기준을 실전 관점으로 정리한 비첩입니다.",
+      "연애비급은 관계 안에서 나의 매력이 흐려지지 않도록 지키는 대화의 온도, 거리감, 자기중심의 기준을 실전 관점으로 정리한 가이드입니다.",
     buttonLabel: "연애비급 자세히 보기",
     secondaryLabel: "선천코드 연애 리포트 보기",
   },
-  dream: {
-    testKey: "dream",
-    primaryProductKey: "birok",
-    secondaryProductKey: "seoncheon-code-bigi",
-    campaign: "dream_test_cta",
-    eyebrow: "BAEKDOHWA · 무의식과 마음의 기록",
-    title: "꿈이 남긴 여운을 일상의 마음 정리로 이어가고 싶다면",
-    empathy:
-      "유난히 선명하게 남는 꿈은 요즘 내 무의식이 어떤 감정이나 변화에 민감하게 반응하고 있는지를 조용히 비춰주기도 합니다.",
-    valueDescription:
-      "백도화 비록에서는 감정, 관계, 무의식과 자기이해를 차분하게 풀어낸 깊이 있는 칼럼들을 부담 없이 이어서 읽어보실 수 있습니다.",
-    buttonLabel: "백도화 비록 읽어보기",
-    secondaryLabel: "선천코드 비기 보기",
-  },
-  emotion: {
-    testKey: "emotion",
-    primaryProductKey: "birok",
-    secondaryProductKey: "baekdohwa-report",
-    campaign: "emotion_test_cta",
-    eyebrow: "BAEKDOHWA · 감정의 결 읽기",
-    title: "오늘 마주한 감정이 자주 반복된다면, 마음의 맥락을 천천히 읽어보세요",
-    empathy:
-      "지금 느끼는 감정에 이름을 붙여주는 것만으로도 한결 가벼워지지만, 비슷한 불안이나 공허함이 자꾸 돌아온다면 그 배경을 이해할 시간이 필요합니다.",
-    valueDescription:
-      "백도화 비록은 흔들리는 감정을 다그치지 않고 관계와 내면의 패턴을 차분하게 정리할 수 있도록 돕는 깊이 있는 읽을거리를 제공합니다.",
-    buttonLabel: "백도화 비록 읽어보기",
-    secondaryLabel: "선천코드 연애 리포트 보기",
-  },
+  // 꿈해몽·감정코드 리딩은 직접 매칭되는 백도화 판매 상품이 없어 CTA 생략
+  dream: null,
+  emotion: null,
 };
 
 /**
- * 타로 리딩 카테고리별 백도화 상품 맞춤 매칭
+ * 테스트 및 타로 카테고리별 백도화 상품 맞춤 매칭
+ * - 관련 상품이 없는 테스트(dream, emotion) 및 타로(inner-self, daily-message)는 null(CTA 생략)
  */
 export function resolveTestResultCta(
   testKey: LumoraTestKey,
   options?: { tarotCategory?: TarotCategoryKey },
-): TestResultCtaConfig {
+): TestResultCtaConfig | null {
   if (testKey === "tarot" && options?.tarotCategory) {
     switch (options.tarotCategory) {
       case "love":
         return {
-          ...TEST_RESULT_CTA_MAP.tarot,
+          testKey: "tarot",
           primaryProductKey: "baekdohwa-report",
           secondaryProductKey: "love-secret",
           campaign: "tarot_love_cta",
@@ -431,7 +391,7 @@ export function resolveTestResultCta(
         };
       case "money":
         return {
-          ...TEST_RESULT_CTA_MAP.tarot,
+          testKey: "tarot",
           primaryProductKey: "abundance-report",
           secondaryProductKey: "abundance-secret",
           campaign: "tarot_money_cta",
@@ -446,22 +406,20 @@ export function resolveTestResultCta(
         };
       case "relationship":
         return {
-          ...TEST_RESULT_CTA_MAP.tarot,
+          testKey: "tarot",
           primaryProductKey: "love-secret",
-          secondaryProductKey: "birok",
           campaign: "tarot_relationship_cta",
           eyebrow: "BAEKDOHWA · 관계의 거리감",
           title: "사람 사이에서 유독 지치는 이유, 관계의 거리감에서 답을 찾아보세요",
           empathy:
             "대인관계 타로에서 거리감이나 오해의 신호가 보였다면, 상대의 마음보다 내가 관계를 대하는 기준을 먼저 정리해볼 시점입니다.",
           valueDescription:
-            "연애비급과 백도화 비록은 가까운 관계에서 나를 소모하지 않고 건강한 선과 매력을 유지하는 태도를 깊이 있게 다룹니다.",
+            "연애비급은 가까운 관계에서 나를 소모하지 않고 건강한 선과 매력을 유지하는 태도를 실전 관점으로 다룹니다.",
           buttonLabel: "연애비급 자세히 보기",
-          secondaryLabel: "백도화 비록 읽어보기",
         };
       case "career":
         return {
-          ...TEST_RESULT_CTA_MAP.tarot,
+          testKey: "tarot",
           primaryProductKey: "abundance-report",
           secondaryProductKey: "seoncheon-code-bigi",
           campaign: "tarot_career_cta",
@@ -477,20 +435,7 @@ export function resolveTestResultCta(
       case "inner-self":
       case "daily-message":
       default:
-        return {
-          ...TEST_RESULT_CTA_MAP.tarot,
-          primaryProductKey: "birok",
-          secondaryProductKey: "seoncheon-code-bigi",
-          campaign: `tarot_${options.tarotCategory.replace("-", "_")}_cta`,
-          eyebrow: "BAEKDOHWA · 내면의 정리",
-          title: "카드가 건넨 메시지를 조금 더 고요한 시선으로 이어 읽어보세요",
-          empathy:
-            "마음이 복잡할수록 답을 서둘러 내리기보다, 지금 내 내면이 무엇을 말하고 있는지 천천히 들여다보는 시간이 필요합니다.",
-          valueDescription:
-            "백도화 비록에서는 감정, 무의식, 관계와 자기이해를 깊이 있게 다룬 칼럼을 통해 마음을 차분하게 정돈할 수 있습니다.",
-          buttonLabel: "백도화 비록 읽어보기",
-          secondaryLabel: "선천코드 비기 보기",
-        };
+        return null;
     }
   }
 

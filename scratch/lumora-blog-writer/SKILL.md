@@ -87,7 +87,7 @@ baekdohwaCampaign: blog_reunion_cta
 
 1. 게시글 주제와 가장 자연스럽게 이어지는 무료 테스트 1~3개를 12종 공식 목록에서 골라 `recommendedTests`에 적는다.
 2. 주제와 맞는 기존 무료 전자책 3종 중 하나를 `leadMagnetSlug`에 적는다.
-3. 백도화 상품은 단순 카테고리 고정이 아니라 글 제목·핵심 문제·통찰을 기준으로 공식 9개 목적지 중 1개를 `baekdohwaProduct`로 선정한다. 관련성이 낮은 글에는 억지로 넣지 않고 `baekdohwaProduct: none`으로 생략하거나 `birok`으로 연결한다.
+3. 백도화 상품은 단순 카테고리 고정이 아니라 글 제목·핵심 문제·통찰을 기준으로 판매 상품 공식 8종 중 1개를 `baekdohwaProduct`로 선정한다. 백도화 비록(`/birok`)은 CTA 추천 대상에서 전면 제외하며, 적합한 판매 상품이 없거나 관련성이 낮은 글에는 억지로 넣지 않고 `baekdohwaProduct: none`으로 CTA를 생략한다(기존 무료 테스트·무료 전자책·관련 게시글 추천은 유지).
 4. `baekdohwaCtaTitle`, `baekdohwaCtaDescription`, `baekdohwaCtaButton`은 `문제 공감 → 반복 패턴 통찰 → 더 깊은 자기이해 → 상품 가치 → 자연스러운 행동 유도` 구조로 글마다 새롭게 작성한다. 공포 조장, 재회·재물운 보장, 구매 강요, 가격 하드코딩은 금지한다.
 5. `baekdohwaCampaign`은 `blog_`로 시작하는 식별자를 쓰며, 실제 링크는 사이트 중앙 모듈이 `utm_source=lumora&utm_medium=blog&utm_campaign=...&utm_content=<slug>`로 자동 조립한다. 자명스쿨 연결과 민감 개인정보 URL 전달은 절대 금지한다.
 

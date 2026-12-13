@@ -56,7 +56,6 @@ VALID_BAEKDOHWA_PRODUCTS = {
     "reunion-secret",
     "abundance-secret",
     "love-reunion-bundle",
-    "birok",
     "none",
 }
 VALID_BAEKDOHWA_PATHS = {
@@ -68,7 +67,6 @@ VALID_BAEKDOHWA_PATHS = {
     "/reports/reunion-secret",
     "/reports/abundance-secret",
     "/reports/love-reunion-bundle",
-    "/birok",
 }
 SENSITIVE_QUERY_KEYS = {
     "name",
@@ -222,7 +220,9 @@ def main() -> int:
         errors.append(f"Unsupported leadMagnetSlug: {lead_slug}")
 
     bdh_product = data.get("baekdohwaProduct", "")
-    if bdh_product and bdh_product not in VALID_BAEKDOHWA_PRODUCTS:
+    if bdh_product == "birok":
+        errors.append("baekdohwaProduct 'birok' is disallowed; use a purchasable product or 'none'.")
+    elif bdh_product and bdh_product not in VALID_BAEKDOHWA_PRODUCTS:
         errors.append(f"Unsupported baekdohwaProduct: {bdh_product}")
 
     bdh_campaign = data.get("baekdohwaCampaign", "")

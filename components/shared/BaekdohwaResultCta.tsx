@@ -31,27 +31,14 @@ export function BaekdohwaResultCta({
   const impressionTrackedRef = useRef(false);
 
   const config = resolveTestResultCta(testKey, { tarotCategory });
-  const primaryProduct = BAEKDOHWA_PRODUCTS[config.primaryProductKey];
-  const secondaryProduct = BAEKDOHWA_PRODUCTS[config.secondaryProductKey];
-
-  const primaryHref = buildBaekdohwaUrl({
-    productKey: primaryProduct.key,
-    medium: "test_result",
-    campaign: config.campaign,
-    content: testKey,
-  });
-
-  const secondaryHref =
-    secondaryProduct && secondaryProduct.key !== primaryProduct.key
-      ? buildBaekdohwaUrl({
-          productKey: secondaryProduct.key,
-          medium: "test_result",
-          campaign: `${config.campaign}_sub`,
-          content: testKey,
-        })
+  const primaryProduct = config ? BAEKDOHWA_PRODUCTS[config.primaryProductKey] : null;
+  const secondaryProduct =
+    config && config.secondaryProductKey
+      ? BAEKDOHWA_PRODUCTS[config.secondaryProductKey]
       : null;
 
   useEffect(() => {
+    if (!config || !primaryProduct) return;
     const node = containerRef.current;
     if (!node || impressionTrackedRef.current) return;
 
@@ -91,7 +78,28 @@ export function BaekdohwaResultCta({
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [config.campaign, placement, primaryProduct.key, tarotCategory, testKey]);
+  }, [config, placement, primaryProduct, tarotCategory, testKey]);
+
+  if (!config || !primaryProduct) {
+    return null;
+  }
+
+  const primaryHref = buildBaekdohwaUrl({
+    productKey: primaryProduct.key,
+    medium: "test_result",
+    campaign: config.campaign,
+    content: testKey,
+  });
+
+  const secondaryHref =
+    secondaryProduct && secondaryProduct.key !== primaryProduct.key
+      ? buildBaekdohwaUrl({
+          productKey: secondaryProduct.key,
+          medium: "test_result",
+          campaign: `${config.campaign}_sub`,
+          content: testKey,
+        })
+      : null;
 
   const handlePrimaryClick = () => {
     trackLumoraEvent("baekdohwa_cta_click", {
@@ -123,7 +131,7 @@ export function BaekdohwaResultCta({
   if (compact) {
     return (
       <div ref={containerRef} className={className}>
-        <div className="rounded-[24px] border border-[#e7d4ff]/20 bg-[linear-gradient(155deg,rgba(45,27,78,0.72),rgba(20,16,38,0.88))] p-6 shadow-[0_14px_40px_rgba(18,12,38,0.35)]">
+        <div className="result-card-glow rounded-[22px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03)_58%,rgba(12,14,28,0.22))] p-6">
           <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--color-secondary)]/85">
             {config.eyebrow}
           </p>
@@ -168,10 +176,8 @@ export function BaekdohwaResultCta({
 
   return (
     <div ref={containerRef} className={className}>
-      <GlassPanel className="relative overflow-hidden border-[#e7d4ff]/22 bg-[linear-gradient(145deg,rgba(43,27,74,0.74),rgba(18,15,35,0.9))] p-6 sm:p-8 lg:p-9">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(232,201,155,0.16),transparent_36%),radial-gradient(circle_at_bottom_left,rgba(168,121,255,0.18),transparent_38%)]" />
-
-        <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <GlassPanel className="p-6 sm:p-8 lg:p-9">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           {primaryProduct.imageUrl ? (
             <div className="mx-auto w-full max-w-[220px] shrink-0 overflow-hidden rounded-2xl border border-white/12 bg-white/5 shadow-lg md:mx-0 md:w-44">
               <img

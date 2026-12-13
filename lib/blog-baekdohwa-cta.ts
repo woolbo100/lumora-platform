@@ -273,61 +273,6 @@ const BLOG_TOPIC_PROFILES: BlogTopicProfile[] = [
     categories: ["psychology-code", "mind-study", "level-up-self-development"],
     minScore: 6,
   },
-  {
-    id: "self_esteem_boundaries",
-    productKey: "birok",
-    campaign: "blog_self_esteem_birok_cta",
-    eyebrow: "BAEKDOHWA · 비록 칼럼",
-    title: "괜찮은 척하며 버티는 습관, 조금 더 고요한 시선으로 풀어보고 싶다면",
-    empathy:
-      "눈치를 보거나 거절하지 못해 관계에서 먼저 지치는 날이 반복된다면, 나를 다그치기보다 내 마음이 보내는 신호를 차분히 읽어볼 필요가 있습니다.",
-    valueDescription:
-      "백도화 비록에서는 자존감, 경계선, 감정 회복과 자기이해를 깊이 있게 다룬 칼럼들을 부담 없이 이어서 읽어보실 수 있습니다.",
-    buttonLabel: "백도화 비록 읽어보기",
-    keywords: [
-      "자존감",
-      "괜찮은 척",
-      "경계선",
-      "거절",
-      "눈치",
-      "자기존중",
-      "감정소모",
-      "가짜 쿨함",
-      "쿨한 척",
-      "비교",
-      "열등감",
-    ],
-    categories: ["attraction-self-esteem", "mind-study", "psychology-code"],
-    minScore: 6,
-  },
-  {
-    id: "mind_emotion_healing",
-    productKey: "birok",
-    campaign: "blog_mind_birok_cta",
-    eyebrow: "BAEKDOHWA · 마음의 기록",
-    title: "흔들리는 마음을 억지로 밀어내지 않고 정리하는 법이 필요하다면",
-    empathy:
-      "감정이 복잡한 날에는 빠른 정답보다 지금 내 마음이 왜 지쳤는지 조용히 비춰주는 문장이 더 큰 힘이 됩니다.",
-    valueDescription:
-      "백도화 비록은 무의식, 감정 정리, 관계와 내면의 흐름을 차분하게 탐구하는 백도화의 공식 아카이브입니다.",
-    buttonLabel: "백도화 비록 보러가기",
-    keywords: [
-      "마음공부",
-      "감정 회복",
-      "감정정리",
-      "감정 정리",
-      "명상",
-      "호흡",
-      "무의식",
-      "내면",
-      "번아웃",
-      "불안",
-      "위로",
-      "루틴",
-    ],
-    categories: ["mind-study"],
-    minScore: 6,
-  },
 ];
 
 function countOccurrences(text: string, keyword: string): number {

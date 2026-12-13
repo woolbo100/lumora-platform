@@ -4,8 +4,10 @@ import Link from "next/link";
 import { getCategoryMeta } from "@/data/blogCategories";
 import { AdBanner } from "@/components/AdBanner";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
+import { BlogBaekdohwaCta } from "@/components/blog/BlogBaekdohwaCta";
 import { BlogPostServiceRecommendations } from "@/components/blog/BlogPostServiceRecommendations";
 import { GlassPanel } from "@/components/shared/GlassPanel";
+import { resolveBlogBaekdohwaCta } from "@/lib/blog-baekdohwa-cta";
 import {
   getBlogParagraphs,
   getBlogReadTime,
@@ -99,7 +101,7 @@ function renderInlineMarkdown(text: string) {
             key={`${href}-${index}`}
             href={href}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer" referrerPolicy="no-referrer"
             className="text-[#613998] underline decoration-[#9877c5] underline-offset-4 transition hover:text-[#4f2d80]"
           >
             {label}
@@ -143,6 +145,7 @@ export function BlogPostDetail({
   const category = getCategoryMeta(post.category);
   const blocks = parseMarkdownBlocks(post.content);
   const paragraphs = getBlogParagraphs(post.content);
+  const baekdohwaCta = resolveBlogBaekdohwaCta(post);
   const publishedDate = new Intl.DateTimeFormat("ko-KR", {
     year: "numeric",
     month: "long",
@@ -297,13 +300,17 @@ export function BlogPostDetail({
           <AdBanner className="pt-4" />
           {post.leadMagnetSlug && (
             <div className="pt-6 border-t border-white/5 mt-6">
-              <LeadMagnetModal slug={post.leadMagnetSlug} />
+              <LeadMagnetModal slug={post.leadMagnetSlug} postSlug={post.slug} />
             </div>
           )}
         </article>
       </div>
 
       <BlogPostServiceRecommendations post={post} />
+
+      {baekdohwaCta ? (
+        <BlogBaekdohwaCta postSlug={post.slug} cta={baekdohwaCta} />
+      ) : null}
 
       {relatedPosts.length > 0 ? (
         <section className="space-y-5">

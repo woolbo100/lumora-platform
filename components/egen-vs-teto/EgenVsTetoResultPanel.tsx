@@ -5,6 +5,7 @@ import { useState } from "react";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ResultShareActions } from "@/components/shared/ResultShareActions";
+import { BaekdohwaResultCta } from "@/components/shared/BaekdohwaResultCta";
 import { type EgenVsTetoResult } from "@/types/egenVsTeto";
 
 type EgenVsTetoResultPanelProps = {
@@ -83,6 +84,8 @@ export function EgenVsTetoResultPanel({ result }: EgenVsTetoResultPanelProps) {
             </div>
           </div>
         </GlassPanel>
+
+        <BaekdohwaResultCta testKey="egen-vs-teto" compact />
       </div>
     </div>
   );

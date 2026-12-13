@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ResultShareActions } from "@/components/shared/ResultShareActions";
+import { BaekdohwaResultCta } from "@/components/shared/BaekdohwaResultCta";
 import { relationshipPatternQuestions } from "@/data/relationshipPatternQuestions";
 import { getRelationshipPatternResultByType } from "@/lib/relationshipPatternCalculator";
 import { type RelationshipPatternType } from "@/types/relationshipPattern";
@@ -177,6 +178,7 @@ export function RelationshipPatternResultPanel({
               ))}
             </div>
           </div>
+          <BaekdohwaResultCta testKey="relationship-pattern" compact />
           <div className="result-card-glow rounded-[22px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03)_58%,rgba(12,14,28,0.22))] p-5">
             <p className="text-xs uppercase tracking-[0.24em] text-white/42">
               다음 리딩

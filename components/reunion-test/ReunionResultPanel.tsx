@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ResultShareActions } from "@/components/shared/ResultShareActions";
+import { BaekdohwaResultCta } from "@/components/shared/BaekdohwaResultCta";
 import { reunionQuestions } from "@/data/reunionQuestions";
 import { getReunionResultByType } from "@/lib/reunionCalculator";
 import { type ReunionType } from "@/types/reunion";
@@ -187,6 +188,7 @@ export function ReunionResultPanel({
               ))}
             </div>
           </div>
+          <BaekdohwaResultCta testKey="reunion-test" compact />
           <div className="result-card-glow rounded-[22px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03)_58%,rgba(12,14,28,0.22))] p-5">
             <p className="text-xs uppercase tracking-[0.24em] text-white/42">
               다른 리딩 이어보기

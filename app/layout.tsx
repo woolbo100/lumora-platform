@@ -5,6 +5,8 @@ import NewHeader from "@/components/shared/NewHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { PageBackground } from "@/components/shared/PageBackground";
 import KakaoInit from "@/components/shared/KakaoInit";
+import { AnalyticsPageTracker } from "@/components/shared/AnalyticsPageTracker";
+import { ConditionalAdSense } from "@/components/shared/ConditionalAdSense";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildBrandGraphJsonLd } from "@/lib/jsonld";
 
@@ -79,15 +81,33 @@ export default function RootLayout({
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-PV553EDK9W');
+            (function(){
+              var sensitivePath = /\\/(result|reading|loading|start|select|test)$/i;
+              var sensitiveKeys = ['name','mybirthdate','partnerbirthdate','birthdate','birth','birthtime','dream_text','emotion_text','id','type','egen','teto','cards','email','phone'];
+              function safeUrl(raw) {
+                try {
+                  var u = new URL(raw, window.location.origin);
+                  if (sensitivePath.test(u.pathname) && u.search) return u.origin + u.pathname;
+                  var hasSensitive = false;
+                  u.searchParams.forEach(function(_, k){
+                    if (sensitiveKeys.indexOf(k.toLowerCase()) !== -1) hasSensitive = true;
+                  });
+                  return hasSensitive ? (u.origin + u.pathname) : u.toString();
+                } catch (e) {
+                  return window.location.origin + window.location.pathname;
+                }
+              }
+              var safeLocation = safeUrl(window.location.href);
+              var safeReferrer = document.referrer ? safeUrl(document.referrer) : '';
+              gtag('js', new Date());
+              gtag('config', 'G-PV553EDK9W', {
+                send_page_view: false,
+                page_location: safeLocation,
+                page_referrer: safeReferrer
+              });
+            })();
           `}
         </Script>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109659306037375"
-          crossOrigin="anonymous"
-        ></script>
       </head>
       <body
         className="min-h-full bg-transparent text-[var(--foreground)] antialiased"
@@ -95,6 +115,8 @@ export default function RootLayout({
       >
         <JsonLd data={buildBrandGraphJsonLd()} />
         <KakaoInit />
+        <AnalyticsPageTracker />
+        <ConditionalAdSense />
         <PageBackground />
         <NewHeader />
         {children}

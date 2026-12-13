@@ -7,6 +7,7 @@ import Link from "next/link";
 
 import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ResultShareActions } from "@/components/shared/ResultShareActions";
+import { BaekdohwaResultCta } from "@/components/shared/BaekdohwaResultCta";
 import { interpretDream, validateDreamInput } from "@/lib/dream/interpreter";
 import { type DreamCompanion, type DreamEmotion, type DreamSituation } from "@/types/dream";
 
@@ -147,6 +148,8 @@ export default async function DreamResultPage({ searchParams }: DreamResultPageP
         <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-secondary)]">Premium Preview</p>
         <p className="mt-5 text-base leading-8 text-[var(--foreground-soft)]">{result.premium_preview}</p>
       </GlassPanel>
+
+      <BaekdohwaResultCta testKey="dream" />
 
       <ResultShareActions
         testName="꿈 해몽"

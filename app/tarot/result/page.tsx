@@ -9,6 +9,7 @@ import { redirect } from "next/navigation";
 import TarotCardItem from "@/components/tarot/TarotCard";
 import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ResultShareActions } from "@/components/shared/ResultShareActions";
+import { BaekdohwaResultCta } from "@/components/shared/BaekdohwaResultCta";
 import { tarotCategoryMap } from "@/data/tarotCards";
 import {
   findTarotCardsByIds,
@@ -119,6 +120,8 @@ export default async function TarotResultPage(
           })}
         </div>
       </GlassPanel>
+
+      <BaekdohwaResultCta testKey="tarot" tarotCategory={category} />
 
       <ResultShareActions
         testName="타로 리딩"

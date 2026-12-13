@@ -2,6 +2,7 @@ import { GlassPanel } from "@/components/shared/GlassPanel";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { type LoveCodeResult } from "@/types/loveCode";
 import { ResultShareActions } from "@/components/shared/ResultShareActions";
+import { BaekdohwaResultCta } from "@/components/shared/BaekdohwaResultCta";
 import Link from "next/link";
 
 type LoveCodeResultPanelProps = {
@@ -210,6 +211,10 @@ export function LoveCodeResultPanel({ result }: LoveCodeResultPanelProps) {
             </p>
           </GlassPanel>
         </div>
+      </section>
+
+      <section className="w-full">
+        <BaekdohwaResultCta testKey="love-code" />
       </section>
 
       {/* 공유 및 하단 내비게이션 */}

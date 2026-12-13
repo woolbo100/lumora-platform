@@ -3,8 +3,12 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 
+import { trackLumoraEvent } from "@/lib/analytics";
+import { normalizeBaekdohwaExternalUrl } from "@/lib/baekdohwa-funnel";
+
 type LeadMagnetModalProps = {
   slug: string;
+  postSlug?: string;
 };
 
 type LeadMagnetData = {
@@ -14,7 +18,7 @@ type LeadMagnetData = {
   category: string | null;
 };
 
-export function LeadMagnetModal({ slug }: LeadMagnetModalProps) {
+export function LeadMagnetModal({ slug, postSlug }: LeadMagnetModalProps) {
   // 모달 제어 상태
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState<"form" | "success">("form");
@@ -37,6 +41,7 @@ export function LeadMagnetModal({ slug }: LeadMagnetModalProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [signedUrl, setSignedUrl] = useState<string | null>(null);
   const [relatedUrl, setRelatedUrl] = useState<string | null>(null);
+  const [relatedProductKey, setRelatedProductKey] = useState<string | null>(null);
 
   // 컴포넌트 마운트 시, 포탈을 위한 mounted 설정 및 slug 정보 가져오기
   useEffect(() => {
@@ -131,8 +136,20 @@ export function LeadMagnetModal({ slug }: LeadMagnetModalProps) {
 
       if (result.success) {
         setSignedUrl(result.signedUrl);
-        setRelatedUrl(result.relatedUrl);
+        const normalizedRelated = normalizeBaekdohwaExternalUrl(result.relatedUrl, {
+          medium: "blog",
+          campaign: `lead_magnet_${slug}`,
+          content: postSlug || slug,
+        });
+        setRelatedUrl(normalizedRelated?.url ?? null);
+        setRelatedProductKey(normalizedRelated?.productKey ?? null);
         setStep("success");
+
+        trackLumoraEvent("lead_magnet_submit", {
+          lead_magnet_slug: slug,
+          ...(postSlug ? { post_slug: postSlug } : {}),
+          placement: "blog_lead_magnet_modal",
+        });
       } else {
         setSubmitError(result.error || "신청 정보를 저장하지 못했습니다.");
       }
@@ -338,18 +355,39 @@ export function LeadMagnetModal({ slug }: LeadMagnetModalProps) {
                   href={signedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  referrerPolicy="no-referrer"
+                  onClick={() =>
+                    trackLumoraEvent("lead_magnet_download", {
+                      lead_magnet_slug: slug,
+                      ...(postSlug ? { post_slug: postSlug } : {}),
+                      placement: "blog_lead_magnet_modal",
+                    })
+                  }
                   className="block w-full py-4 rounded-xl bg-[linear-gradient(135deg,#8b5cf6_0%,#6d28d9_100%)] text-white text-sm font-bold tracking-wider shadow-lg shadow-purple-600/15 transition active:scale-98 text-center"
                 >
                   📄 PDF 다운로드하기
                 </a>
               )}
 
-              {/* 관련 백도화 서비스 링크 버튼 (선택 사항) */}
+              {/* 관련 백도화 서비스 링크 버튼 (공식 백도화 URL 검증 및 UTM 적용) */}
               {relatedUrl && (
                 <a
                   href={relatedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  referrerPolicy="no-referrer"
+                  onClick={() =>
+                    trackLumoraEvent("lead_magnet_baekdohwa_click", {
+                      lead_magnet_slug: slug,
+                      ...(postSlug ? { post_slug: postSlug } : {}),
+                      ...(relatedProductKey ? { product_key: relatedProductKey } : {}),
+                      campaign: `lead_magnet_${slug}`,
+                      placement: "blog_lead_magnet_success",
+                      utm_medium: "blog",
+                      utm_campaign: `lead_magnet_${slug}`,
+                      utm_content: postSlug || slug,
+                    })
+                  }
                   className="block w-full py-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-[var(--foreground-soft)] text-sm font-bold tracking-wider transition active:scale-98 text-center"
                 >
                   ✨ 백도화에서 더 깊은 리포트 보기

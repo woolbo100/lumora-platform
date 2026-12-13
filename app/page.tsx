@@ -69,7 +69,7 @@ export default function Home() {
         <AdBanner className="pb-8 lg:pb-10" />
       </div>
 
-      <section className="relative z-10 mx-auto w-full max-w-7xl bg-transparent px-6 pb-20 pt-10 sm:px-8 lg:px-12 lg:pt-14">
+      <section id="services" className="relative z-10 mx-auto w-full max-w-7xl bg-transparent px-6 pb-20 pt-10 sm:px-8 lg:px-12 lg:pt-14">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div className="space-y-2">
             <p className="text-xs uppercase tracking-[0.3em] text-[var(--foreground-muted)]">

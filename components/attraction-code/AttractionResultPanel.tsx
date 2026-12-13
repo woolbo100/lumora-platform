@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ResultShareActions } from "@/components/shared/ResultShareActions";
+import { BaekdohwaResultCta } from "@/components/shared/BaekdohwaResultCta";
 import { attractionQuestions } from "@/data/attractionQuestions";
 import { getAttractionResultByType } from "@/lib/attractionCalculator";
 import { type AttractionType } from "@/types/attraction";
@@ -181,6 +182,7 @@ export function AttractionResultPanel({
               ))}
             </div>
           </div>
+          <BaekdohwaResultCta testKey="attraction-code" compact />
           <div className="result-card-glow rounded-[22px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(244,201,221,0.06)_58%,rgba(12,14,28,0.18))] p-5">
             <p className="text-xs uppercase tracking-[0.24em] text-white/42">
               다른 리딩 이어보기

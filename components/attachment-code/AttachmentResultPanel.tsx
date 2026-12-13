@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ResultShareActions } from "@/components/shared/ResultShareActions";
+import { BaekdohwaResultCta } from "@/components/shared/BaekdohwaResultCta";
 import { attachmentQuestions } from "@/data/attachmentQuestions";
 import { getAttachmentResultByType } from "@/lib/attachmentCalculator";
 import { type AttachmentType } from "@/types/attachment";
@@ -161,19 +162,7 @@ export function AttachmentResultPanel({
               ))}
             </div>
           </div>
-          <div className="result-card-glow rounded-[22px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03)_58%,rgba(12,14,28,0.22))] p-5">
-            <p className="text-xs uppercase tracking-[0.24em] text-white/42">백도화 리포트</p>
-            <p className="mt-3 leading-7 text-[var(--foreground-soft)]">
-              관계의 서사와 감정 패턴을 더 깊이 읽고 싶다면, 백도화 리포트에서
-              당신의 애착 코드가 어떤 장면에서 활성화되는지 정교하게 확인해보세요.
-            </p>
-            <Link
-              href="/blog"
-              className="mt-5 inline-flex text-sm font-semibold text-[var(--color-secondary)]"
-            >
-              백도화 리포트 CTA 보기 →
-            </Link>
-          </div>
+          <BaekdohwaResultCta testKey="attachment-code" compact />
         </div>
       </GlassPanel>
     </div>

@@ -34,6 +34,12 @@ type BlogFileFrontmatter = {
   noindex?: string;
   aiGenerated?: string;
   leadMagnetSlug?: string;
+  recommendedTests?: string;
+  baekdohwaProduct?: string;
+  baekdohwaCtaTitle?: string;
+  baekdohwaCtaDescription?: string;
+  baekdohwaCtaButton?: string;
+  baekdohwaCampaign?: string;
 };
 
 function resolvePostStatus(value: string | undefined): BlogPostStatus {
@@ -170,6 +176,12 @@ async function readPostFile(filePath: string, fallbackCategory: BlogCategory) {
     updatedAt,
     imageUrl: frontmatter.imageUrl?.trim() || frontmatter.thumbnail?.trim() || null,
     leadMagnetSlug: frontmatter.leadMagnetSlug?.trim() || null,
+    recommendedTests: parseTags(frontmatter.recommendedTests),
+    baekdohwaProduct: frontmatter.baekdohwaProduct?.trim() || null,
+    baekdohwaCtaTitle: frontmatter.baekdohwaCtaTitle?.trim() || null,
+    baekdohwaCtaDescription: frontmatter.baekdohwaCtaDescription?.trim() || null,
+    baekdohwaCtaButton: frontmatter.baekdohwaCtaButton?.trim() || null,
+    baekdohwaCampaign: frontmatter.baekdohwaCampaign?.trim() || null,
   } satisfies BlogPost;
 }
 

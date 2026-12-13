@@ -7,6 +7,7 @@ import Link from "next/link";
 
 import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ResultShareActions } from "@/components/shared/ResultShareActions";
+import { BaekdohwaResultCta } from "@/components/shared/BaekdohwaResultCta";
 import { ResultDownloadAction } from "@/components/shared/ResultDownloadAction";
 import { interpretEmotion, validateEmotionInput } from "@/lib/emotion/interpreter";
 
@@ -316,6 +317,8 @@ export default async function EmotionResultPage({ searchParams }: EmotionResultP
           </div>
         </div>
         
+        <BaekdohwaResultCta testKey="emotion" className="mt-8" />
+
         <ResultDownloadAction 
           source="감정 리딩"
           interest="심리"

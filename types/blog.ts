@@ -23,6 +23,12 @@ export type BlogPost = {
   updatedAt?: string | null;
   imageUrl?: string | null;
   leadMagnetSlug?: string | null;
+  recommendedTests?: string[];
+  baekdohwaProduct?: string | null;
+  baekdohwaCtaTitle?: string | null;
+  baekdohwaCtaDescription?: string | null;
+  baekdohwaCtaButton?: string | null;
+  baekdohwaCampaign?: string | null;
 };
 
 export type CreateBlogPostInput = {

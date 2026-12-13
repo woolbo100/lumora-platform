@@ -2,6 +2,7 @@
 
 import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ResultShareActions } from "@/components/shared/ResultShareActions";
+import { BaekdohwaResultCta } from "@/components/shared/BaekdohwaResultCta";
 import { ResultDownloadAction } from "@/components/shared/ResultDownloadAction";
 import { type SajuElement, type SajuResult } from "@/types/saju";
 
@@ -465,6 +466,8 @@ export function SajuResultView({ result }: SajuResultViewProps) {
           </p>
         </GlassPanel>
       </div>
+
+      <BaekdohwaResultCta testKey="saju" />
 
       <ResultDownloadAction 
         source="사주 선천코드"

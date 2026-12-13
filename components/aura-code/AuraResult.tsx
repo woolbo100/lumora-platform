@@ -5,6 +5,7 @@ import { useState } from "react";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ResultShareActions } from "@/components/shared/ResultShareActions";
+import { BaekdohwaResultCta } from "@/components/shared/BaekdohwaResultCta";
 import { ServiceCard } from "@/components/shared/ServiceCard";
 import { services } from "@/data/services";
 import { auraQuestions } from "@/data/auraQuestions";
@@ -238,6 +239,8 @@ export function AuraResult() {
           })() : null}
         </div>
       </section>
+
+      <BaekdohwaResultCta testKey="aura-code" />
 
       <section className="space-y-6">
         <div className="max-w-3xl space-y-3">

@@ -3,6 +3,9 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
+import { isSensitiveUrl } from "@/lib/analytics";
+import { SITE_URL } from "@/lib/seo";
+
 interface ResultShareActionsProps {
   resultTitle: string;
   resultSummary: string;
@@ -18,7 +21,7 @@ export function ResultShareActions({
   resultSummary,
   resultUrl: initialResultUrl,
   hubUrl,
-  otherTestsUrl = "/services",
+  otherTestsUrl = "/#services",
   testName,
   restartUrl,
 }: ResultShareActionsProps) {
@@ -58,7 +61,16 @@ export function ResultShareActions({
     };
   }, []);
 
-  const effectiveResultUrl = initialResultUrl || currentUrl;
+  const canonicalHubUrl = hubUrl.startsWith("http")
+    ? hubUrl
+    : `${SITE_URL}${hubUrl.startsWith("/") ? hubUrl : `/${hubUrl}`}`;
+
+  const rawResultUrl = initialResultUrl || currentUrl || canonicalHubUrl;
+  // 민감 파라미터(이름·생년월일·꿈/감정 원문·개인 ID 등)가 포함된 경우
+  // 카카오톡 및 외부 공유 링크로 개인정보가 유출되지 않도록 공식 허브 URL을 사용합니다.
+  const effectiveResultUrl = isSensitiveUrl(rawResultUrl)
+    ? canonicalHubUrl
+    : rawResultUrl.replace(/^https:\/\/lumoracode\.kr/i, SITE_URL);
 
   const showToast = (message: string) => {
     setToastMessage(message);
@@ -90,9 +102,7 @@ export function ResultShareActions({
   };
 
   const handleRecommendTest = async () => {
-    const absoluteHubUrl = hubUrl.startsWith("http") 
-      ? hubUrl 
-      : `${window.location.origin}${hubUrl}`;
+    const absoluteHubUrl = canonicalHubUrl;
       
     const title = `[루모라] ${testName} 추천`;
     const text = `이 테스트 재밌어. 너도 해봐.\n결과 해석도 꽤 잘 나와.\n\n${absoluteHubUrl}`;
@@ -128,7 +138,7 @@ export function ResultShareActions({
           content: {
             title: `[루모라] ${resultTitle}`,
             description: resultSummary,
-            imageUrl: "https://lumoracode.kr/images/main/main-background.png",
+            imageUrl: `${SITE_URL}/images/main/main-background.png`,
             link: {
               mobileWebUrl: effectiveResultUrl,
               webUrl: effectiveResultUrl,

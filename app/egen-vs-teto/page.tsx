@@ -5,6 +5,8 @@ import { ServiceHubHero } from "@/components/shared/ServiceHubHero";
 import { serviceHubContent } from "@/lib/service-hub-content";
 
 import { createPublicPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildBreadcrumbJsonLd, buildFreeWebAppJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = createPublicPageMetadata({
   title: "에겐 vs 테토녀 테스트 | 20문항으로 알아보는 연애 본능 테스트",
@@ -16,6 +18,20 @@ export const metadata: Metadata = createPublicPageMetadata({
 export default function EgenVsTetoPage() {
   return (
     <>
+      <JsonLd
+        data={buildFreeWebAppJsonLd({
+          name: "에겐 vs 테토녀 테스트",
+          description:
+            "20문항으로 나의 연애 성향을 알아보는 무료 온라인 테스트입니다.",
+          path: "/egen-vs-teto",
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "홈", path: "/" },
+          { name: "에겐 vs 테토녀 테스트", path: "/egen-vs-teto" },
+        ])}
+      />
       <ServiceHubHero
         title="에겐 vs 테토녀 테스트"
         titleClassName="whitespace-nowrap text-5xl sm:text-6xl md:text-7xl"

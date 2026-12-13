@@ -122,10 +122,18 @@ function parseTags(value: string | undefined) {
       ? normalized.slice(1, -1)
       : normalized;
 
-  return unwrapped
-    .split(",")
-    .map((tag) => normalizeFrontmatterValue(tag).trim())
-    .filter(Boolean);
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const rawTag of unwrapped.split(",")) {
+    const tag = normalizeFrontmatterValue(rawTag).trim();
+    if (!tag) continue;
+    const key = tag.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push(tag);
+    if (result.length >= 10) break;
+  }
+  return result;
 }
 
 async function readPostFile(filePath: string, fallbackCategory: BlogCategory) {

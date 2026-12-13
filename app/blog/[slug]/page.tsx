@@ -10,6 +10,8 @@ import {
 } from "@/lib/blog-posts";
 import { getRecommendedLeadMagnetSlug } from "@/lib/lead-magnet-recommend";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd } from "@/lib/jsonld";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -104,11 +106,25 @@ export default async function BlogPostPage({
     : query.message;
 
   return (
-    <BlogPostDetail
-      post={post}
-      relatedPosts={relatedPosts}
-      error={error === "delete-failed" ? "Delete failed." : undefined}
-      message={error === "delete-failed" ? message : undefined}
-    />
+    <>
+      {post.seoIndexable !== false && (
+        <>
+          <JsonLd data={buildBlogPostingJsonLd(post)} />
+          <JsonLd
+            data={buildBreadcrumbJsonLd([
+              { name: "홈", path: "/" },
+              { name: "블로그", path: "/blog" },
+              { name: post.title, path: `/blog/${post.slug}` },
+            ])}
+          />
+        </>
+      )}
+      <BlogPostDetail
+        post={post}
+        relatedPosts={relatedPosts}
+        error={error === "delete-failed" ? "Delete failed." : undefined}
+        message={error === "delete-failed" ? message : undefined}
+      />
+    </>
   );
 }

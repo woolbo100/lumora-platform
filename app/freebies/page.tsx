@@ -4,6 +4,8 @@ import { supabaseRestRequest } from "@/lib/supabase";
 import { FreebieListClient } from "./FreebieListClient";
 
 import { createPublicPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = createPublicPageMetadata({
   title: "무료 PDF 자료실 | LUMORA",
@@ -35,6 +37,20 @@ export default async function FreebiesPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 py-20 sm:px-8">
+      <JsonLd
+        data={buildCollectionPageJsonLd({
+          name: "무료 PDF 자료실 | LUMORA",
+          description:
+            "루모라에서 제공하는 무료 PDF 자료 모음 페이지입니다.",
+          path: "/freebies",
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "홈", path: "/" },
+          { name: "무료 PDF 자료실", path: "/freebies" },
+        ])}
+      />
       {/* 제목 섹션 */}
       <div className="text-center space-y-4">
         <p className="text-sm uppercase tracking-[0.4em] text-[var(--color-secondary)]">

@@ -5,6 +5,8 @@ import NewHeader from "@/components/shared/NewHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { PageBackground } from "@/components/shared/PageBackground";
 import KakaoInit from "@/components/shared/KakaoInit";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildBrandGraphJsonLd } from "@/lib/jsonld";
 
 import "./globals.css";
 
@@ -80,6 +82,7 @@ export default function RootLayout({
         className="min-h-full bg-transparent text-[var(--foreground)] antialiased"
         suppressHydrationWarning
       >
+        <JsonLd data={buildBrandGraphJsonLd()} />
         <KakaoInit />
         <PageBackground />
         <NewHeader />

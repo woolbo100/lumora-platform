@@ -54,9 +54,9 @@ status: published
 recommendedTests: [reunion-test, attachment-code, love-code]
 leadMagnetSlug: reunion-sns-kakao-strategy
 baekdohwaProduct: reunion-secret
-baekdohwaCtaTitle: 지금 연락해도 될지 망설여진다면, 감정보다 흐름부터 정리해보세요
-baekdohwaCtaDescription: 이별 뒤 흔들리는 마음을 다독이고 연락 타이밍과 거리감을 차분히 판단하는 기준을 정리합니다.
-baekdohwaCtaButton: 재회비방 자세히 보기
+baekdohwaCtaTitle: 다시 연락할까, 조금 더 기다릴까?
+baekdohwaCtaDescription: 흔들리는 마음에 필요한 건 분명한 기준입니다.
+baekdohwaCtaButton: 재회의 방향 찾기
 baekdohwaCampaign: blog_reunion_cta
 ---
 
@@ -88,7 +88,11 @@ baekdohwaCampaign: blog_reunion_cta
 1. 게시글 주제와 가장 자연스럽게 이어지는 무료 테스트 1~3개를 12종 공식 목록에서 골라 `recommendedTests`에 적는다.
 2. 주제와 맞는 기존 무료 전자책 3종 중 하나를 `leadMagnetSlug`에 적는다.
 3. 백도화 상품은 단순 카테고리 고정이 아니라 글 제목·핵심 문제·통찰을 기준으로 판매 상품 공식 8종 중 1개를 `baekdohwaProduct`로 선정한다. 백도화 비록(`/birok`)은 CTA 추천 대상에서 전면 제외하며, 적합한 판매 상품이 없거나 관련성이 낮은 글에는 억지로 넣지 않고 `baekdohwaProduct: none`으로 CTA를 생략한다(기존 무료 테스트·무료 전자책·관련 게시글 추천은 유지).
-4. `baekdohwaCtaTitle`, `baekdohwaCtaDescription`, `baekdohwaCtaButton`은 `문제 공감 → 반복 패턴 통찰 → 더 깊은 자기이해 → 상품 가치 → 자연스러운 행동 유도` 구조로 글마다 새롭게 작성한다. 공포 조장, 재회·재물운 보장, 구매 강요, 가격 하드코딩은 금지한다.
+4. `baekdohwaCtaTitle`, `baekdohwaCtaDescription`, `baekdohwaCtaButton`은 장황한 설명문이 아니라 게시글 주제와 검색 의도에 맞춘 **간결한 후킹 카피**로 글마다 개별 작성한다(상품별 기본 카피 반복 금지).
+   - `baekdohwaCtaTitle`: 질문형·공감형·발견형 후킹 제목 1개 (한글 15~30자 내외, PC 기준 한 줄 권장)
+   - `baekdohwaCtaDescription`: 고객이 얻을 핵심 가치를 담은 짧은 보조 문구 **1문장** (한글 20~45자 내외)
+   - `baekdohwaCtaButton`: 단순 상품명 나열이 아닌 가치·행동 중심 문구 (한글 7~15자 내외)
+   - 자극적 낚시, 공포·불안 조장, 재회·연애 성공·재물운 보장, 과학적 진단 단정, 가격 하드코딩은 금지한다.
 5. `baekdohwaCampaign`은 `blog_`로 시작하는 식별자를 쓰며, 실제 링크는 사이트 중앙 모듈이 `utm_source=lumora&utm_medium=blog&utm_campaign=...&utm_content=<slug>`로 자동 조립한다. 자명스쿨 연결과 민감 개인정보 URL 전달은 절대 금지한다.
 
 ## 이미지 생성과 WebP 저장

@@ -232,15 +232,18 @@ def main() -> int:
         elif not bdh_campaign.startswith("blog_"):
             warnings.append("baekdohwaCampaign should start with 'blog_' to separate blog from test_result.")
 
-    cta_copy = " ".join(
-        [
-            data.get("baekdohwaCtaTitle", ""),
-            data.get("baekdohwaCtaDescription", ""),
-            data.get("baekdohwaCtaButton", ""),
-        ]
-    )
+    cta_title = data.get("baekdohwaCtaTitle", "")
+    cta_desc = data.get("baekdohwaCtaDescription", "")
+    cta_btn = data.get("baekdohwaCtaButton", "")
+    cta_copy = " ".join([cta_title, cta_desc, cta_btn])
     if HYPE_COPY_RE.search(cta_copy):
         errors.append("CTA copy must not contain fear-mongering or guaranteed outcome claims.")
+    if cta_title and len(cta_title) > 38:
+        warnings.append(f"baekdohwaCtaTitle is long ({len(cta_title)} chars); aim for 15-30 chars.")
+    if cta_desc and len(cta_desc) > 60:
+        warnings.append(f"baekdohwaCtaDescription is long ({len(cta_desc)} chars); keep to 1 concise sentence (20-45 chars).")
+    if cta_btn and len(cta_btn) > 20:
+        warnings.append(f"baekdohwaCtaButton is long ({len(cta_btn)} chars); aim for 7-15 chars.")
 
     for raw_url in EXTERNAL_URL_RE.findall(full_text):
         parsed = urlparse(raw_url)

@@ -65,6 +65,9 @@ for (const testKey of allTests) {
     continue;
   }
   assert.ok(cfg, `Expected CTA config for ${testKey}`);
+  assert.ok(cfg.title.length >= 10 && cfg.title.length <= 36, `Test CTA title length out of range (${testKey}): ${cfg.title}`);
+  assert.ok(cfg.subtitle.length >= 15 && cfg.subtitle.length <= 52, `Test CTA subtitle length out of range (${testKey}): ${cfg.subtitle}`);
+  assert.ok(cfg.buttonLabel.length >= 6 && cfg.buttonLabel.length <= 18, `Test CTA button length out of range (${testKey}): ${cfg.buttonLabel}`);
   const url = new URL(
     funnel.buildBaekdohwaUrl({
       productKey: cfg.primaryProductKey,
@@ -241,7 +244,7 @@ for (const post of posts) {
       productName: cta.productName,
       campaign: cta.campaign,
       title: cta.title,
-      empathy: cta.empathy,
+      subtitle: cta.subtitle,
       buttonLabel: cta.buttonLabel,
       samplePost: `${post.slug} (${post.title})`,
     };

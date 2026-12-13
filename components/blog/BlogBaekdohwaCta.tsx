@@ -73,7 +73,7 @@ export function BlogBaekdohwaCta({ postSlug, cta }: BlogBaekdohwaCtaProps) {
       <GlassPanel className="p-6 sm:p-8 lg:p-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           {cta.productImageUrl ? (
-            <div className="mx-auto w-full max-w-[220px] shrink-0 overflow-hidden rounded-2xl border border-white/12 bg-white/5 shadow-lg md:mx-0 md:w-44">
+            <div className="mx-auto w-full max-w-[200px] shrink-0 overflow-hidden rounded-2xl border border-white/12 bg-white/5 shadow-lg md:mx-0 md:w-40">
               <img
                 src={cta.productImageUrl}
                 alt={cta.productName}
@@ -83,29 +83,18 @@ export function BlogBaekdohwaCta({ postSlug, cta }: BlogBaekdohwaCtaProps) {
             </div>
           ) : null}
 
-          <div className="flex-1 space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex rounded-full border border-[var(--color-secondary)]/30 bg-[var(--color-secondary)]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--color-secondary)]">
-                {cta.eyebrow}
-              </span>
-              <span className="text-xs text-[var(--foreground-muted)]">
-                {cta.productName}
-              </span>
-            </div>
+          <div className="flex-1 space-y-2.5">
+            <span className="inline-flex rounded-full border border-[var(--color-secondary)]/30 bg-[var(--color-secondary)]/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[var(--color-secondary)]">
+              BAEKDOHWA · {cta.productName}
+            </span>
 
-            <h2 className="font-display text-2xl leading-snug text-[var(--foreground)] sm:text-[1.85rem]">
+            <h2 className="break-keep font-display text-2xl leading-snug text-[var(--foreground)] sm:text-[1.85rem]">
               {cta.title}
             </h2>
 
-            <p className="text-sm leading-7 text-[var(--foreground-soft)] sm:text-base">
-              {cta.empathy}
+            <p className="break-keep text-sm leading-7 text-[var(--foreground-soft)] sm:text-base">
+              {cta.subtitle}
             </p>
-
-            {cta.valueDescription ? (
-              <p className="text-sm leading-7 text-[var(--foreground-muted)]">
-                {cta.valueDescription}
-              </p>
-            ) : null}
 
             <div className="pt-2">
               <a

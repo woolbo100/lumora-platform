@@ -32,10 +32,6 @@ export function BaekdohwaResultCta({
 
   const config = resolveTestResultCta(testKey, { tarotCategory });
   const primaryProduct = config ? BAEKDOHWA_PRODUCTS[config.primaryProductKey] : null;
-  const secondaryProduct =
-    config && config.secondaryProductKey
-      ? BAEKDOHWA_PRODUCTS[config.secondaryProductKey]
-      : null;
 
   useEffect(() => {
     if (!config || !primaryProduct) return;
@@ -91,16 +87,6 @@ export function BaekdohwaResultCta({
     content: testKey,
   });
 
-  const secondaryHref =
-    secondaryProduct && secondaryProduct.key !== primaryProduct.key
-      ? buildBaekdohwaUrl({
-          productKey: secondaryProduct.key,
-          medium: "test_result",
-          campaign: `${config.campaign}_sub`,
-          content: testKey,
-        })
-      : null;
-
   const handlePrimaryClick = () => {
     trackLumoraEvent("baekdohwa_cta_click", {
       test_key: testKey,
@@ -114,38 +100,21 @@ export function BaekdohwaResultCta({
     });
   };
 
-  const handleSecondaryClick = () => {
-    if (!secondaryProduct) return;
-    trackLumoraEvent("baekdohwa_cta_click", {
-      test_key: testKey,
-      product_key: secondaryProduct.key,
-      campaign: `${config.campaign}_sub`,
-      placement: `${placement}_secondary`,
-      utm_medium: "test_result",
-      utm_campaign: `${config.campaign}_sub`,
-      utm_content: testKey,
-      ...(tarotCategory ? { tarot_category: tarotCategory } : {}),
-    });
-  };
-
   if (compact) {
     return (
       <div ref={containerRef} className={className}>
         <div className="result-card-glow rounded-[22px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03)_58%,rgba(12,14,28,0.22))] p-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--color-secondary)]/85">
-            {config.eyebrow}
-          </p>
-          <h3 className="mt-2.5 font-display text-xl leading-snug text-[var(--foreground)]">
+          <span className="inline-flex rounded-full border border-[var(--color-secondary)]/30 bg-[var(--color-secondary)]/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[var(--color-secondary)]">
+            BAEKDOHWA · {primaryProduct.name}
+          </span>
+          <h3 className="mt-3 break-keep font-display text-xl leading-snug text-[var(--foreground)]">
             {config.title}
           </h3>
-          <p className="mt-3 text-sm leading-7 text-[var(--foreground-soft)]">
-            {config.empathy}
-          </p>
-          <p className="mt-2.5 text-sm leading-7 text-[var(--foreground-muted)]">
-            {config.valueDescription}
+          <p className="mt-2 break-keep text-sm leading-6 text-[var(--foreground-soft)]">
+            {config.subtitle}
           </p>
 
-          <div className="mt-5 flex flex-col gap-2.5">
+          <div className="mt-5">
             <a
               href={primaryHref}
               target="_blank"
@@ -156,18 +125,6 @@ export function BaekdohwaResultCta({
             >
               {config.buttonLabel} →
             </a>
-            {secondaryHref && config.secondaryLabel ? (
-              <a
-                href={secondaryHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                referrerPolicy="no-referrer"
-                onClick={handleSecondaryClick}
-                className="inline-flex items-center justify-center py-1.5 text-xs font-medium text-[var(--color-secondary)]/80 transition hover:text-[var(--color-secondary)]"
-              >
-                {config.secondaryLabel} →
-              </a>
-            ) : null}
           </div>
         </div>
       </div>
@@ -179,7 +136,7 @@ export function BaekdohwaResultCta({
       <GlassPanel className="p-6 sm:p-8 lg:p-9">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           {primaryProduct.imageUrl ? (
-            <div className="mx-auto w-full max-w-[220px] shrink-0 overflow-hidden rounded-2xl border border-white/12 bg-white/5 shadow-lg md:mx-0 md:w-44">
+            <div className="mx-auto w-full max-w-[200px] shrink-0 overflow-hidden rounded-2xl border border-white/12 bg-white/5 shadow-lg md:mx-0 md:w-40">
               <img
                 src={primaryProduct.imageUrl}
                 alt={primaryProduct.name}
@@ -189,28 +146,20 @@ export function BaekdohwaResultCta({
             </div>
           ) : null}
 
-          <div className="flex-1 space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex rounded-full border border-[var(--color-secondary)]/30 bg-[var(--color-secondary)]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--color-secondary)]">
-                {config.eyebrow}
-              </span>
-              <span className="text-xs text-[var(--foreground-muted)]">
-                {primaryProduct.name}
-              </span>
-            </div>
+          <div className="flex-1 space-y-2.5">
+            <span className="inline-flex rounded-full border border-[var(--color-secondary)]/30 bg-[var(--color-secondary)]/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[var(--color-secondary)]">
+              BAEKDOHWA · {primaryProduct.name}
+            </span>
 
-            <h3 className="font-display text-2xl leading-snug text-[var(--foreground)] sm:text-[1.75rem]">
+            <h3 className="break-keep font-display text-2xl leading-snug text-[var(--foreground)] sm:text-[1.75rem]">
               {config.title}
             </h3>
 
-            <p className="text-sm leading-7 text-[var(--foreground-soft)] sm:text-base">
-              {config.empathy}
-            </p>
-            <p className="text-sm leading-7 text-[var(--foreground-muted)]">
-              {config.valueDescription}
+            <p className="break-keep text-sm leading-7 text-[var(--foreground-soft)] sm:text-base">
+              {config.subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="pt-2">
               <a
                 href={primaryHref}
                 target="_blank"
@@ -221,19 +170,6 @@ export function BaekdohwaResultCta({
               >
                 {config.buttonLabel} →
               </a>
-
-              {secondaryHref && config.secondaryLabel ? (
-                <a
-                  href={secondaryHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  referrerPolicy="no-referrer"
-                  onClick={handleSecondaryClick}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-medium text-[var(--foreground-soft)] transition hover:border-white/25 hover:bg-white/10 hover:text-white"
-                >
-                  {config.secondaryLabel} →
-                </a>
-              ) : null}
             </div>
           </div>
         </div>

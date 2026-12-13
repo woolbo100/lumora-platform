@@ -10,10 +10,8 @@ export type BlogBaekdohwaCtaResult = {
   productKey: BaekdohwaProductKey;
   productName: string;
   productImageUrl?: string;
-  eyebrow: string;
   title: string;
-  empathy: string;
-  valueDescription: string;
+  subtitle: string;
   buttonLabel: string;
   campaign: string;
   href: string;
@@ -25,10 +23,8 @@ type BlogTopicProfile = {
   id: string;
   productKey: BaekdohwaProductKey;
   campaign: string;
-  eyebrow: string;
   title: string;
-  empathy: string;
-  valueDescription: string;
+  subtitle: string;
   buttonLabel: string;
   keywords: string[];
   categories?: BlogCategory[];
@@ -36,8 +32,8 @@ type BlogTopicProfile = {
 };
 
 /**
- * 블로그 주제별 맞춤 백도화 CTA 카피 프로필 (11종)
- * - 카테고리 고정이 아닌 제목·요약·태그·본문 주제를 종합 점수화하여 선정
+ * 블로그 주제별 맞춤 백도화 후킹 CTA 프로필 (판매 상품 8종 기준, 비록 제외)
+ * - 제목 15~30자, 보조 문구 1문장 20~45자, 버튼 7~15자
  * - 관련성이 낮은 글에는 강제로 상품 CTA를 넣지 않고 생략(null) 처리
  */
 const BLOG_TOPIC_PROFILES: BlogTopicProfile[] = [
@@ -45,13 +41,9 @@ const BLOG_TOPIC_PROFILES: BlogTopicProfile[] = [
     id: "reunion_contact",
     productKey: "reunion-secret",
     campaign: "blog_reunion_cta",
-    eyebrow: "BAEKDOHWA · 재회와 관계 회복",
-    title: "지금 연락해도 될지 망설여진다면, 감정보다 흐름부터 정리해보세요",
-    empathy:
-      "이별 뒤에는 상대의 SNS나 짧은 답장 하나에도 마음이 크게 흔들려, 오히려 관계를 멀어지게 만드는 선택을 하기 쉽습니다.",
-    valueDescription:
-      "재회비방은 조급함을 내려놓고 상대와의 거리감·연락 타이밍·나를 지키는 태도를 차분하게 정리할 수 있도록 돕는 실전 가이드입니다.",
-    buttonLabel: "재회비방 자세히 보기",
+    title: "다시 연락할까, 조금 더 기다릴까?",
+    subtitle: "흔들리는 마음에 필요한 건 분명한 기준입니다.",
+    buttonLabel: "재회의 방향 찾기",
     keywords: [
       "재회",
       "전남친",
@@ -74,13 +66,9 @@ const BLOG_TOPIC_PROFILES: BlogTopicProfile[] = [
     id: "love_reunion_bundle",
     productKey: "love-reunion-bundle",
     campaign: "blog_love_reunion_bundle_cta",
-    eyebrow: "BAEKDOHWA · 연애와 재회의 구조",
-    title: "이별의 이유와 다음 연애의 기준을 한 번에 정리하고 싶다면",
-    empathy:
-      "단순히 다시 연락이 닿는 것만으로는 같은 이유로 다시 지치기 쉽고, 관계의 구조 자체를 이해해야 다음 장면이 달라집니다.",
-    valueDescription:
-      "연애·재회 비급 세트는 이별 이후의 대응 기준과 관계의 주도권을 회복하는 연애 태도를 함께 정리해 볼 수 있는 구성입니다.",
-    buttonLabel: "연애·재회 비급 세트 보기",
+    title: "이별의 이유와 다음 연애, 한 번에 정리할까?",
+    subtitle: "관계의 흐름을 바꾸는 기준을 처음부터 다시 세워보세요.",
+    buttonLabel: "관계의 해법 보기",
     keywords: [
       "권태기",
       "재회 후",
@@ -97,13 +85,9 @@ const BLOG_TOPIC_PROFILES: BlogTopicProfile[] = [
     id: "compatibility_partner",
     productKey: "premium-compatibility-report",
     campaign: "blog_compatibility_cta",
-    eyebrow: "BAEKDOHWA · 두 사람의 호흡",
-    title: "좋아하는데도 자꾸 어긋난다면, 두 사람의 리듬 차이부터 읽어보세요",
-    empathy:
-      "마음이 식어서가 아니라 애정을 표현하고 받아들이는 속도가 달라서 오해가 쌓이는 관계가 생각보다 많습니다.",
-    valueDescription:
-      "프리미엄 궁합 리포트는 두 사람의 타고난 기질과 감정 호흡이 만나는 지점, 갈등을 줄이는 대화 기준을 차분히 짚어드립니다.",
-    buttonLabel: "프리미엄 궁합 리포트 보기",
+    title: "사랑하는데, 왜 자꾸 어긋날까?",
+    subtitle: "두 사람의 서로 다른 사랑 방식을 읽어보세요.",
+    buttonLabel: "우리의 관계 코드 읽기",
     keywords: [
       "궁합",
       "결혼",
@@ -122,13 +106,9 @@ const BLOG_TOPIC_PROFILES: BlogTopicProfile[] = [
     id: "attachment_anxiety",
     productKey: "baekdohwa-report",
     campaign: "blog_attachment_cta",
-    eyebrow: "BAEKDOHWA · 애착과 연애 기질",
-    title: "사랑할수록 불안해지거나 멀어지는 패턴, 내 기질의 뿌리부터 확인해보세요",
-    empathy:
-      "머리로는 괜찮다고 다독여도 답장이 조금만 늦어지면 불안해지거나, 반대로 가까워질수록 도망치고 싶어지는 반응은 의지만으로 바꾸기 어렵습니다.",
-    valueDescription:
-      "선천코드 연애 리포트는 나의 애착 반응과 타고난 연애 기질이 만나는 지점을 정리해, 관계 안에서 덜 흔들리는 기준을 세우도록 돕습니다.",
-    buttonLabel: "선천코드 연애 리포트 보기",
+    title: "가까워질수록 왜 불안하거나 멀어질까?",
+    subtitle: "내 애착 반응의 뿌리와 연애 기질을 확인하세요.",
+    buttonLabel: "내 애착과 연애 읽기",
     keywords: [
       "애착",
       "불안형",
@@ -148,13 +128,9 @@ const BLOG_TOPIC_PROFILES: BlogTopicProfile[] = [
     id: "male_psychology_signals",
     productKey: "love-secret",
     campaign: "blog_male_psych_cta",
-    eyebrow: "BAEKDOHWA · 관계 신호와 대화",
-    title: "상대의 말과 행동 뒤에 숨은 심리, 추측 대신 구조로 읽어보세요",
-    empathy:
-      "답장 속도나 사소한 말투 하나에 밤새 의미를 부여하다 보면, 정작 내 매력과 여유는 점점 흐려지게 됩니다.",
-    valueDescription:
-      "연애비급은 상대의 심리 신호를 과잉 해석하지 않고, 자연스럽게 주도권과 편안한 거리감을 유지하는 실전 관점을 담았습니다.",
-    buttonLabel: "연애비급 자세히 보기",
+    title: "그 사람의 침묵, 진짜 속마음은 무엇일까?",
+    subtitle: "추측 대신 관계의 신호와 매력의 거리감을 읽어보세요.",
+    buttonLabel: "관계의 신호 읽기",
     keywords: [
       "남자심리",
       "남자 심리",
@@ -175,13 +151,9 @@ const BLOG_TOPIC_PROFILES: BlogTopicProfile[] = [
     id: "repeating_love_pattern",
     productKey: "baekdohwa-report",
     campaign: "blog_love_pattern_cta",
-    eyebrow: "BAEKDOHWA · 반복되는 연애 해독",
-    title: "상대가 바뀌어도 비슷한 장면에서 지친다면, 나의 연애 구조를 볼 때입니다",
-    empathy:
-      "늘 비슷한 유형에게 끌리고 비슷한 이유로 상처받는다면, 운이 나빠서가 아니라 내가 관계를 시작하고 유지하는 패턴의 신호일 수 있습니다.",
-    valueDescription:
-      "선천코드 연애 리포트는 내가 반복해서 소모되는 지점과 나에게 실제로 편안한 관계의 조건을 입체적으로 정리해 드립니다.",
-    buttonLabel: "선천코드 연애 리포트 보기",
+    title: "사람은 바뀌는데, 왜 사랑은 반복될까?",
+    subtitle: "나도 몰랐던 나의 연애 패턴을 발견하세요.",
+    buttonLabel: "나의 연애 코드 읽기",
     keywords: [
       "연애패턴",
       "연애 패턴",
@@ -200,13 +172,9 @@ const BLOG_TOPIC_PROFILES: BlogTopicProfile[] = [
     id: "attraction_magnetic",
     productKey: "love-secret",
     campaign: "blog_attraction_cta",
-    eyebrow: "BAEKDOHWA · 매력과 끌림의 기준",
-    title: "애써 맞추지 않아도 오래 기억되는 사람의 분위기와 태도",
-    empathy:
-      "좋아하는 사람 앞에서 잘 보이고 싶어 과하게 애쓰다 보면, 오히려 내가 원래 가진 편안한 매력과 중심이 흐려지곤 합니다.",
-    valueDescription:
-      "연애비급은 겉모습이나 기술보다 관계 안에서 매력의 밀도를 지키는 태도, 대화의 여백, 자기중심의 기준을 정리한 가이드입니다.",
-    buttonLabel: "연애비급 살펴보기",
+    title: "오래 기억되는 사람은 무엇이 다를까?",
+    subtitle: "애쓰지 않아도 깊은 인상을 남기는 매력의 기술.",
+    buttonLabel: "매력의 비밀 읽기",
     keywords: [
       "매력",
       "매력자본",
@@ -226,13 +194,9 @@ const BLOG_TOPIC_PROFILES: BlogTopicProfile[] = [
     id: "abundance_money_career",
     productKey: "abundance-report",
     campaign: "blog_abundance_cta",
-    eyebrow: "BAEKDOHWA · 풍요와 일의 리듬",
-    title: "노력에 비해 흐름이 막히는 느낌이라면, 나만의 풍요 구조부터 점검해보세요",
-    empathy:
-      "열심히 살고 있는데도 일과 돈의 흐름이 자주 끊기거나 불안이 크다면, 무작정 더 몰아붙이기보다 내 기질이 잘 작동하는 방식을 아는 것이 먼저입니다.",
-    valueDescription:
-      "선천코드 풍요 리포트는 타고난 강점과 현실 감각을 바탕으로, 에너지를 소모하지 않고 성과와 풍요를 쌓는 방향을 정리합니다.",
-    buttonLabel: "선천코드 풍요 리포트 보기",
+    title: "열심히 사는데, 왜 흐름이 막힐까?",
+    subtitle: "타고난 기질에 맞는 나만의 풍요 리듬을 확인하세요.",
+    buttonLabel: "나의 풍요 흐름 읽기",
     keywords: [
       "풍요",
       "돈",
@@ -253,13 +217,9 @@ const BLOG_TOPIC_PROFILES: BlogTopicProfile[] = [
     id: "saju_innate_code",
     productKey: "seoncheon-code-bigi",
     campaign: "blog_seoncheon_cta",
-    eyebrow: "BAEKDOHWA · 선천코드 자기이해",
-    title: "타고난 기질과 지금의 흐름을 하나의 지도로 정리해보고 싶다면",
-    empathy:
-      "남들의 기준에 맞추려 할수록 내가 어떤 사람인지 더 흐려질 때가 있습니다. 나에게 맞는 속도와 선택의 결을 아는 것이 회복의 시작입니다.",
-    valueDescription:
-      "선천코드 비기는 타고난 성향과 에너지의 균형, 삶과 관계에서 나를 자연스럽게 쓰는 기준을 깊이 있게 풀어낸 가이드입니다.",
-    buttonLabel: "선천코드 비기 자세히 보기",
+    title: "당신은 자신을 얼마나 알고 있나요?",
+    subtitle: "타고난 기질에서 발견하는 새로운 나.",
+    buttonLabel: "나의 선천코드 발견하기",
     keywords: [
       "사주",
       "선천코드",
@@ -319,11 +279,7 @@ function scoreProfile(post: BlogPost, profile: BlogTopicProfile): number {
 }
 
 /**
- * 블로그 게시글별 백도화 CTA 자동 매칭 + 프론트매터 개별 지정 지원
- * - 프론트매터 `baekdohwaProduct: "none"` 지정 시 명시적 생략
- * - 프론트매터에 유효한 상품 키 지정 시 커스텀 카피 사용
- * - 미지정 시(기존 74편 포함) 제목·태그·요약·본문 주제 점수 기반 자동 매칭
- * - 관련성 점수가 기준 미만이면 억지 노출 대신 null 반환(CTA 생략)
+ * 블로그 게시글별 백도화 후킹 CTA 자동 매칭 + 프론트매터 개별 지정 지원
  */
 export function resolveBlogBaekdohwaCta(post: BlogPost): BlogBaekdohwaCtaResult | null {
   const explicitProduct = post.baekdohwaProduct?.trim().toLowerCase();
@@ -342,17 +298,15 @@ export function resolveBlogBaekdohwaCta(post: BlogPost): BlogBaekdohwaCtaResult 
 
     const campaign = post.baekdohwaCampaign?.trim() || fallbackProfile.campaign;
     const title = post.baekdohwaCtaTitle?.trim() || fallbackProfile.title;
-    const description = post.baekdohwaCtaDescription?.trim();
+    const subtitle = post.baekdohwaCtaDescription?.trim() || fallbackProfile.subtitle;
     const buttonLabel = post.baekdohwaCtaButton?.trim() || fallbackProfile.buttonLabel;
 
     return {
       productKey: product.key,
       productName: product.name,
       productImageUrl: product.imageUrl,
-      eyebrow: fallbackProfile.eyebrow,
       title,
-      empathy: description || fallbackProfile.empathy,
-      valueDescription: description ? "" : fallbackProfile.valueDescription,
+      subtitle,
       buttonLabel,
       campaign,
       href: buildBaekdohwaUrl({
@@ -390,10 +344,8 @@ export function resolveBlogBaekdohwaCta(post: BlogPost): BlogBaekdohwaCtaResult 
     productKey: product.key,
     productName: product.name,
     productImageUrl: product.imageUrl,
-    eyebrow: bestProfile.eyebrow,
     title: bestProfile.title,
-    empathy: bestProfile.empathy,
-    valueDescription: bestProfile.valueDescription,
+    subtitle: bestProfile.subtitle,
     buttonLabel: bestProfile.buttonLabel,
     campaign: bestProfile.campaign,
     href: buildBaekdohwaUrl({

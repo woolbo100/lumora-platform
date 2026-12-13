@@ -42,6 +42,7 @@ export function LeadMagnetModal({ slug, postSlug }: LeadMagnetModalProps) {
   const [signedUrl, setSignedUrl] = useState<string | null>(null);
   const [relatedUrl, setRelatedUrl] = useState<string | null>(null);
   const [relatedProductKey, setRelatedProductKey] = useState<string | null>(null);
+  const [relatedActionLabel, setRelatedActionLabel] = useState<string | null>(null);
 
   // 컴포넌트 마운트 시, 포탈을 위한 mounted 설정 및 slug 정보 가져오기
   useEffect(() => {
@@ -143,6 +144,7 @@ export function LeadMagnetModal({ slug, postSlug }: LeadMagnetModalProps) {
         });
         setRelatedUrl(normalizedRelated?.url ?? null);
         setRelatedProductKey(normalizedRelated?.productKey ?? null);
+        setRelatedActionLabel(normalizedRelated?.actionLabel ?? null);
         setStep("success");
 
         trackLumoraEvent("lead_magnet_submit", {
@@ -390,7 +392,7 @@ export function LeadMagnetModal({ slug, postSlug }: LeadMagnetModalProps) {
                   }
                   className="block w-full py-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-[var(--foreground-soft)] text-sm font-bold tracking-wider transition active:scale-98 text-center"
                 >
-                  ✨ 백도화에서 더 깊은 리포트 보기
+                  ✨ {relatedActionLabel || "나의 코드 더 깊이 읽기"} →
                 </a>
               )}
 

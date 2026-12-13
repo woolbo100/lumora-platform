@@ -44,12 +44,12 @@
 - `recommendedTests`: 주제와 맞는 무료 테스트 1~3개 대괄호 목록 (`saju`, `naming`, `love-code`, `egen-vs-teto`, `aura-code`, `tarot`, `attachment-code`, `relationship-pattern`, `reunion-test`, `attraction-code`, `dream`, `emotion` 중 선택)
 - `leadMagnetSlug`: 무료 전자책 슬러그 (`reunion-sns-kakao-strategy`, `love-pattern-attachment-self-check`, `magnetic-woman-attraction-capital` 중 선택)
 - `baekdohwaProduct`: 백도화 판매 상품 키 (`baekdohwa-report`, `abundance-report`, `premium-compatibility-report`, `seoncheon-code-bigi`, `love-secret`, `reunion-secret`, `abundance-secret`, `love-reunion-bundle` 중 선택, 적합한 상품이 없거나 관련성 낮으면 `none`. `birok`은 전면 제외)
-- `baekdohwaCtaTitle`: 문제 공감 → 통찰 흐름의 맞춤형 CTA 제목
-- `baekdohwaCtaDescription`: 독자 상황 공감 및 상품 가치 설명 (공포 마케팅·보장 단정 금지)
-- `baekdohwaCtaButton`: 자연스러운 행동 유도 버튼 문구
+- `baekdohwaCtaTitle`: 질문형·공감형·발견형 후킹 제목 1개 (한글 15~30자 내외 권장, 기본 카피 반복 금지)
+- `baekdohwaCtaDescription`: 고객 가치를 담은 짧은 보조 문구 1문장 (한글 20~45자 내외 권장, 공포·보장 단정 금지)
+- `baekdohwaCtaButton`: 가치·행동 유도 버튼 문구 (한글 7~15자 내외 권장)
 - `baekdohwaCampaign`: `blog_` 접두사의 안정적인 캠페인 식별자 (예: `blog_reunion_cta`)
 
-### 백도화 공식 목적지 및 UTM 계약 (Skill v1.2.0-step18)
+### 백도화 공식 목적지 및 UTM 계약 (Skill v1.3.0-step18)
 
 - 공식 도메인: `https://www.baekdohwa.com`
 - 허용 경로 및 공식 판매 상품명(8종, 비록 `/birok` 전면 제외):

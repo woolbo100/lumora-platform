@@ -11,7 +11,7 @@ type LoveCodeResultPanelProps = {
 
 export function LoveCodeResultPanel({ result }: LoveCodeResultPanelProps) {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-20 px-6 pb-20 sm:px-8 lg:px-0">
+    <div className="mx-auto flex w-full flex-col items-center gap-16 pb-20 sm:gap-20">
       
       {/* 1. 별자리 개별 성향 분석 */}
       <section className="w-full">

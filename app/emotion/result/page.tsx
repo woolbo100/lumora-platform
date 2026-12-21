@@ -141,7 +141,7 @@ export default async function EmotionResultPage({ searchParams }: EmotionResultP
 
   if (!validated.success) {
     return (
-      <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 py-12 sm:px-8 lg:px-12">
+      <main className="mx-auto flex min-h-screen w-full flex-col py-8 sm:py-12">
         <ErrorState errors={validated.errors} />
       </main>
     );
@@ -159,7 +159,7 @@ export default async function EmotionResultPage({ searchParams }: EmotionResultP
   ] as const;
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-6 px-6 py-12 sm:px-8 lg:px-12">
+    <main className="mx-auto flex min-h-screen w-full flex-col gap-6 py-8 sm:py-12">
       <GlassPanel className="result-panel-glow border-[var(--color-secondary)]/18 bg-[linear-gradient(180deg,rgba(255,255,255,0.11),rgba(10,13,28,0.34))] p-8 sm:p-10">
         <p className="text-sm uppercase tracking-[0.32em] text-[var(--color-secondary)]">
           Emotion Result

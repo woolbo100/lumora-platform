@@ -96,7 +96,7 @@ export function TarotSelectionClient({
         </p>
       </div>
 
-      <div className="mx-auto mt-10 grid w-full max-w-5xl gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mx-auto mt-10 grid w-full gap-4 md:grid-cols-2 xl:grid-cols-3">
         {tarotCategories.map((category) => {
           const active = category.key === selectedCategoryKey;
 
@@ -151,7 +151,7 @@ export function TarotSelectionClient({
         </div>
       ) : null}
 
-      <div className="fixed bottom-0 left-0 right-0 z-30 flex w-full flex-col items-center justify-center gap-3 bg-[var(--background)]/80 p-5 backdrop-blur-xl md:sticky md:bottom-6 md:mx-auto md:mt-10 md:max-w-5xl md:flex-row md:gap-4 md:rounded-[28px] md:border md:border-white/10 md:bg-[linear-gradient(135deg,rgba(25,18,48,0.92),rgba(18,12,38,0.88)_58%,rgba(12,10,32,0.94))] md:px-5 md:py-5 md:shadow-[0_24px_70px_rgba(8,6,20,0.42)]">
+      <div className="fixed bottom-0 left-0 right-0 z-30 flex w-full flex-col items-center justify-center gap-3 bg-[var(--background)]/80 p-5 backdrop-blur-xl md:sticky md:bottom-6 md:mx-auto md:mt-10 md:flex-row md:gap-4 md:rounded-[28px] md:border md:border-white/10 md:bg-[linear-gradient(135deg,rgba(25,18,48,0.92),rgba(18,12,38,0.88)_58%,rgba(12,10,32,0.94))] md:px-5 md:py-5 md:shadow-[0_24px_70px_rgba(8,6,20,0.42)]">
         <button
           type="button"
           onClick={() => router.push("/tarot")}

@@ -28,7 +28,7 @@ function getSingleValue(value: string | string[] | undefined) {
 
 function ErrorState({ errors }: { errors: string[] }) {
   return (
-    <main className="mx-auto flex min-h-[60vh] w-full max-w-2xl items-center px-6 py-12 sm:px-8">
+    <main className="mx-auto flex min-h-[60vh] w-full max-w-2xl items-center py-8 sm:py-12">
       <div className="w-full rounded-[30px] border border-rose-400/24 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,100,120,0.08)_58%,rgba(12,14,28,0.24))] p-8 shadow-[var(--shadow-glow-soft)]">
         <p className="text-sm uppercase tracking-[0.35em] text-rose-200">Input Error</p>
         <h1 className="mt-4 font-display text-4xl text-[var(--foreground)]">
@@ -69,7 +69,7 @@ export default async function NamingResultPage({ searchParams }: NamingResultPag
   const elementSummary = formatElementSummary(result.elementCounts);
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-6 px-6 py-12 sm:px-8 lg:px-12">
+    <main className="mx-auto flex min-h-screen w-full flex-col gap-6 py-8 sm:py-12">
       <GlassPanel className="result-panel-glow border-[var(--color-secondary)]/18 bg-[linear-gradient(180deg,rgba(255,255,255,0.11),rgba(10,13,28,0.34))] p-8 sm:p-10">
         <p className="text-sm uppercase tracking-[0.32em] text-[var(--color-secondary)]">Name Code Result</p>
         <h1 className="mt-4 font-display text-5xl text-[var(--foreground)] sm:text-6xl">

@@ -7,7 +7,7 @@ import { AttractionCodeExperience } from "@/components/attraction-code/Attractio
 
 export default function AttractionCodeTestPage() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 py-12 sm:px-8 lg:px-12">
+    <main className="mx-auto flex min-h-screen w-full flex-col py-8 sm:py-12">
       <section className="mb-10 max-w-3xl">
         <p className="text-sm uppercase tracking-[0.35em] text-[var(--color-secondary)]">
           Attraction Code

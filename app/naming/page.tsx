@@ -18,7 +18,7 @@ export default function NamingPage() {
     <>
       <NamingHero />
 
-      <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-12 sm:px-8 lg:px-12">
+      <main className="mx-auto flex w-full flex-col gap-6 py-12">
         <div className="grid gap-6 lg:grid-cols-[1.06fr_0.94fr]">
           <GlassPanel className="p-8 sm:p-10">
             <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-secondary)]">

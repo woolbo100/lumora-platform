@@ -44,14 +44,14 @@ export default async function SajuLoadingPage({ searchParams }: SajuLoadingPageP
 
   if (!validated.success) {
     return (
-      <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 py-12 sm:px-8 lg:px-12">
+      <main className="mx-auto flex min-h-screen w-full flex-col py-8 sm:py-12">
         <GlassError errors={validated.errors} />
       </main>
     );
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 py-12 sm:px-8 lg:px-12">
+    <main className="mx-auto flex min-h-screen w-full flex-col py-8 sm:py-12">
       <SajuLoadingScreen profile={validated.data} />
     </main>
   );

@@ -34,7 +34,7 @@ export default async function LoveCodeResultPage({
   const validated = validateLoveCodeInput(input);
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 py-12 sm:px-8 lg:px-12">
+    <main className="mx-auto flex min-h-screen w-full flex-col py-8 sm:py-12">
       <section className="mb-10 w-full text-center">
         <p className="text-xs uppercase tracking-[0.4em] text-[var(--color-secondary)]/60">
           Personal Analysis Report

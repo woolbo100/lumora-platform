@@ -14,7 +14,7 @@ import { serviceHubContent } from "@/lib/service-hub-content";
 
 export default function EmotionPage() {
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 pt-32 pb-12 sm:px-8 lg:px-12">
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 pb-12">
       <section className="relative left-1/2 right-1/2 min-h-[calc(100vh-9rem)] w-screen -translate-x-1/2">
         <div className="relative z-10 mx-auto flex min-h-[calc(100vh-9rem)] max-w-4xl flex-col items-center justify-start px-6 pt-12 pb-24 text-center sm:px-8">
           <div className="mb-6 flex h-22 w-22 items-center justify-center rounded-full border border-[var(--color-secondary)]/18 bg-[radial-gradient(circle,rgba(255,236,236,0.16),rgba(255,255,255,0.03))] text-5xl text-[var(--color-secondary)] shadow-[0_0_60px_rgba(142,116,255,0.16)]">
@@ -37,7 +37,7 @@ export default function EmotionPage() {
           <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row">
             <Link
               href="/emotion/start"
-              className="inline-flex min-h-14 items-center justify-center rounded-full border border-[rgba(229,218,255,0.56)] bg-[linear-gradient(135deg,rgba(255,236,236,0.98)_0%,rgba(214,194,255,0.96)_44%,rgba(142,116,255,0.95)_100%)] px-8 py-4 text-base font-semibold text-[#1c1830] shadow-[0_20px_60px_rgba(115,88,232,0.28)]"
+              className="aurora-hover-surface aurora-hover-strong lumora-cta-primary inline-flex min-h-14 items-center justify-center rounded-full px-8 py-4 text-base font-semibold transition duration-300 hover:-translate-y-1"
             >
               지금 감정 입력하기
             </Link>
@@ -71,14 +71,14 @@ export default function EmotionPage() {
           <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-secondary)]">Example</p>
           <h2 className="mt-4 font-display text-4xl text-[var(--foreground)]">리딩 예시</h2>
           <div className="mt-8 grid gap-4">
-            <div className="aurora-hover rounded-[22px] border border-white/10 bg-white/6 p-5 text-base leading-8 text-[var(--foreground-soft)]">
-              입력: “요즘 이유 없이 불안하고 마음이 흔들려요”
+            <div className="lumora-inner-card rounded-[22px] border p-5 text-base leading-8 text-[var(--foreground-soft)]">
+              <span className="font-semibold text-[var(--color-emphasis)]">입력:</span> “요즘 이유 없이 불안하고 마음이 흔들려요”
             </div>
-            <div className="aurora-hover rounded-[22px] border border-white/10 bg-white/6 p-5 text-base leading-8 text-[var(--foreground-soft)]">
-              결과: 지금은 새로운 변화 직전에 나타나는 불안정한 에너지 상태입니다.
+            <div className="lumora-inner-card rounded-[22px] border p-5 text-base leading-8 text-[var(--foreground-soft)]">
+              <span className="font-semibold text-[var(--color-emphasis)]">결과:</span> 지금은 새로운 변화 직전에 나타나는 불안정한 에너지 상태입니다.
             </div>
-            <div className="aurora-hover rounded-[22px] border border-white/10 bg-white/6 p-5 text-base leading-8 text-[var(--foreground-soft)]">
-              확언: 나는 지금의 흐름을 신뢰한다 / 나는 안정되어 있다 / 나는 필요한 방향으로 나아간다
+            <div className="lumora-inner-card rounded-[22px] border p-5 text-base leading-8 text-[var(--foreground-soft)]">
+              <span className="font-semibold text-[var(--color-emphasis)]">확언:</span> 나는 지금의 흐름을 신뢰한다 / 나는 안정되어 있다 / 나는 필요한 방향으로 나아간다
             </div>
           </div>
         </GlassPanel>

@@ -6,8 +6,8 @@ type PolicyPageProps = {
 
 export function PolicyPage({ title, intro = [], children }: PolicyPageProps) {
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-16 sm:px-8 lg:px-12 lg:py-24">
-      <div className="mx-auto max-w-3xl rounded-[28px] border border-white/10 bg-white/5 px-6 py-8 shadow-[0_24px_80px_rgba(6,10,24,0.24)] backdrop-blur-sm sm:px-8 sm:py-10">
+    <main className="mx-auto w-full max-w-7xl px-5 py-28 sm:px-8 lg:px-12 lg:py-32">
+      <div className="mx-auto max-w-4xl rounded-[28px] border border-[var(--color-border)] bg-[linear-gradient(150deg,rgba(255,255,255,0.11),rgba(255,210,245,0.05)_42%,rgba(132,196,255,0.04)_68%,rgba(34,26,58,0.26)_100%)] px-6 py-8 shadow-[var(--shadow-glow-soft)] backdrop-blur-2xl sm:px-10 sm:py-12">
         <div className="space-y-5">
           <h1 className="font-display text-4xl text-[var(--foreground)] sm:text-5xl">{title}</h1>
           {intro.length > 0 ? (

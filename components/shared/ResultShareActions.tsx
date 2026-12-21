@@ -172,18 +172,18 @@ export function ResultShareActions({
   };
 
   return (
-    <div className="relative mt-6 flex flex-col items-center gap-12 w-full max-w-md mx-auto px-4 pb-12">
+    <div className="relative mt-6 flex flex-col items-center gap-10 w-full max-w-md mx-auto pb-8">
       {/* 1차 액션 영역: 다시 분석하기 & 홈 바로가기 */}
-      <div className="grid w-full grid-cols-2 gap-4">
+      <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
         <Link
           href={restartUrl}
-          className="inline-flex min-h-[54px] items-center justify-center rounded-[20px] border border-white/12 bg-[linear-gradient(135deg,rgba(147,131,235,0.92),rgba(112,96,204,0.9)_52%,rgba(77,62,152,0.92))] px-4 py-3 text-sm font-semibold tracking-wide text-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(88,69,173,0.3)] active:scale-[0.98]"
+          className="inline-flex min-h-[54px] items-center justify-center whitespace-nowrap rounded-[20px] border border-white/14 bg-[linear-gradient(135deg,rgba(147,131,235,0.92),rgba(112,96,204,0.9)_52%,rgba(77,62,152,0.92))] px-5 py-3 text-sm font-semibold tracking-wide text-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(88,69,173,0.3)] active:scale-[0.98]"
         >
           다시 분석하기
         </Link>
         <Link
           href="/"
-          className="inline-flex min-h-[54px] items-center justify-center rounded-[20px] border border-white/15 bg-white/5 backdrop-blur-md px-4 py-3 text-sm font-semibold tracking-wide text-white/90 transition duration-300 hover:-translate-y-1 hover:bg-white/10 active:scale-[0.98]"
+          className="inline-flex min-h-[54px] items-center justify-center whitespace-nowrap rounded-[20px] border border-white/15 bg-white/6 backdrop-blur-md px-5 py-3 text-sm font-semibold tracking-wide text-[var(--foreground)] transition duration-300 hover:-translate-y-1 hover:bg-white/10 active:scale-[0.98]"
         >
           LUMORA 홈
         </Link>
@@ -191,27 +191,27 @@ export function ResultShareActions({
 
       {/* 공유 섹션 */}
       <div className="flex w-full flex-col items-center gap-4 pt-12 border-t border-white/10 relative">
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#0C0E1C] px-4 text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-secondary)]/70">
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#18132b] px-4 text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-label)]">
           Share Results
         </div>
         
-        <p className="mb-2 text-sm font-medium text-white/60">결과를 공유하거나 테스트를 추천해보세요</p>
+        <p className="mb-2 text-center text-sm font-medium text-[var(--foreground-soft)]">결과를 공유하거나 테스트를 추천해보세요</p>
 
         {/* 카카오톡 공유하기 */}
         <button
           onClick={handleKakaoShare}
           disabled={!isSdkReady}
-          className={`aurora-hover-surface relative z-20 flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-[24px] border border-[#FEE500]/30 bg-[#FEE500] px-8 py-4 text-base font-bold tracking-[0.05em] text-[#191919] shadow-[0_12px_28px_rgba(254,229,0,0.15)] transition duration-300 ${
+          className={`aurora-hover-surface relative z-20 flex min-h-[58px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-[24px] border border-[#FEE500]/30 bg-[#FEE500] px-6 py-4 text-base font-bold tracking-[0.04em] text-[#191919] shadow-[0_12px_28px_rgba(254,229,0,0.15)] transition duration-300 ${
             isSdkReady ? "hover:-translate-y-1 hover:brightness-105 active:scale-[0.98]" : "opacity-50 cursor-not-allowed"
           }`}
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
             <path d="M12 3C7.029 3 3 6.128 3 9.986C3 12.482 4.603 14.68 7.032 15.932L6.012 19.673C5.928 19.981 6.282 20.218 6.541 20.046L11.002 17.075C11.33 17.108 11.662 17.126 12 17.126C16.971 17.126 21 13.998 21 10.14C21 6.282 16.971 3 12 3Z" fill="#191919"/>
           </svg>
           카카오톡 공유하기
           {!isSdkReady && (
-            <span className="ml-2 text-xs font-normal opacity-70">
-              {sdkError ? "(불러오지 못했습니다)" : "(로딩 중...)"}
+            <span className="ml-1 text-xs font-normal opacity-70">
+              {sdkError ? "(불러오기 실패)" : "(로딩 중...)"}
             </span>
           )}
         </button>
@@ -219,7 +219,7 @@ export function ResultShareActions({
         {/* 내 테스트 결과 공유하기 (시스템 공유 / 링크 복사) */}
         <button
           onClick={handleShareResult}
-          className="aurora-hover-surface aurora-hover-strong relative z-20 flex min-h-[58px] w-full items-center justify-center rounded-[24px] border border-[rgba(229,218,255,0.6)] bg-[linear-gradient(135deg,rgba(255,236,236,0.98)_0%,rgba(214,194,255,0.96)_44%,rgba(142,116,255,0.95)_100%)] px-8 py-4 text-base font-bold tracking-[0.05em] text-[#1c1830] shadow-[0_12px_28px_rgba(115,88,232,0.2),0_0_20px_rgba(214,194,255,0.15)] transition duration-300 hover:-translate-y-1 hover:brightness-110 active:scale-[0.98]"
+          className="aurora-hover-surface aurora-hover-strong lumora-cta-primary relative z-20 flex min-h-[58px] w-full items-center justify-center whitespace-nowrap rounded-[24px] px-6 py-4 text-base font-bold tracking-[0.04em] transition duration-300 hover:-translate-y-1 active:scale-[0.98]"
         >
           내 테스트 결과 공유하기
         </button>
@@ -227,7 +227,7 @@ export function ResultShareActions({
         {/* 이 테스트 추천하기 */}
         <button
           onClick={handleRecommendTest}
-          className="aurora-hover-surface aurora-hover-soft relative z-20 flex min-h-[54px] w-full items-center justify-center rounded-[24px] border border-white/25 bg-white/10 backdrop-blur-md px-8 py-4 text-base font-semibold tracking-[0.05em] text-white/95 transition duration-300 hover:-translate-y-1 hover:bg-white/20 active:scale-[0.98]"
+          className="aurora-hover-surface aurora-hover-soft relative z-20 flex min-h-[54px] w-full items-center justify-center whitespace-nowrap rounded-[24px] border border-white/25 bg-white/10 backdrop-blur-md px-6 py-4 text-base font-semibold tracking-[0.04em] text-[var(--foreground)] transition duration-300 hover:-translate-y-1 hover:bg-white/20 active:scale-[0.98]"
         >
           이 테스트 추천하기
         </button>
@@ -235,7 +235,7 @@ export function ResultShareActions({
         {/* 다른 테스트 보러가기 */}
         <Link
           href={otherTestsUrl}
-          className="relative z-20 mt-4 inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-white/40 no-underline transition-all hover:text-[var(--color-secondary)] hover:brightness-125"
+          className="relative z-20 mt-4 inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[var(--foreground-muted)] no-underline transition-all hover:text-[var(--color-emphasis)]"
         >
           다른 테스트 보러가기
         </Link>

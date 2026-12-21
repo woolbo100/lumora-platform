@@ -50,7 +50,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-6 pt-28 pb-12 sm:px-8 sm:pt-32 lg:px-12">
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-5 pt-28 pb-12 sm:px-8 sm:pt-32 lg:px-12">
       <GlassPanel className="overflow-hidden">
         <section className="relative px-8 py-10 sm:px-10 sm:py-12">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(147,131,235,0.18),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(120,162,255,0.14),transparent_28%)]" />
@@ -80,7 +80,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               카테고리별 보기
             </h2>
             <p className="text-sm leading-7 text-[var(--foreground-soft)]">
-              연애/재회, 타로/사주, 심리코드, 매력/자존감, 레벨업자기계발,
+              연애/재회, 심리코드, 매력/자존감, 레벨업자기계발,
               마음공부 카테고리를 빠르게 둘러볼 수 있습니다.
             </p>
           </div>

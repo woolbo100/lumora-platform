@@ -51,7 +51,7 @@
   --font-nanum-myeongjo: 'Nanum Myeongjo', serif;
 }
 
-body {
+.tarot-shell {
   @apply min-h-screen overflow-x-hidden font-serif text-[var(--foreground)];
   background:
     radial-gradient(circle at top, rgba(122, 104, 217, 0.16), transparent 28%),
@@ -106,17 +106,17 @@ body {
   transform: rotateY(180deg);
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
+/* Custom scrollbar (scoped to tarot container so global header alignment stays identical) */
+.tarot-shell ::-webkit-scrollbar {
   width: 6px;
 }
-::-webkit-scrollbar-track {
+.tarot-shell ::-webkit-scrollbar-track {
   background: #0F0C29;
 }
-::-webkit-scrollbar-thumb {
+.tarot-shell ::-webkit-scrollbar-thumb {
   background: #6A5ACD;
   border-radius: 10px;
 }
-::-webkit-scrollbar-thumb:hover {
+.tarot-shell ::-webkit-scrollbar-thumb:hover {
   background: #DBC38E;
 }

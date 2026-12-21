@@ -36,7 +36,7 @@ export default async function FreebiesPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 py-20 sm:px-8">
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-5 pt-28 pb-20 sm:px-8 sm:pt-32 lg:px-12">
       <JsonLd
         data={buildCollectionPageJsonLd({
           name: "무료 PDF 자료실 | LUMORA",

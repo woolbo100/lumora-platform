@@ -14,7 +14,7 @@ import { serviceHubContent } from "@/lib/service-hub-content";
 
 export default function DreamPage() {
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-12 sm:px-8 lg:px-12">
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 py-12">
       <section className="relative left-1/2 right-1/2 min-h-[calc(100vh-9rem)] w-screen -translate-x-1/2">
         <div className="relative z-10 mx-auto flex min-h-[calc(100vh-9rem)] max-w-4xl flex-col items-center justify-center px-6 py-16 text-center sm:px-8">
           <div className="mb-6 flex h-22 w-22 items-center justify-center rounded-full border border-[var(--color-secondary)]/18 bg-[radial-gradient(circle,rgba(255,236,236,0.16),rgba(255,255,255,0.03))] text-5xl text-[var(--color-secondary)] shadow-[0_0_60px_rgba(142,116,255,0.16)]">
@@ -35,7 +35,7 @@ export default function DreamPage() {
           <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row">
             <Link
               href="/dream/start"
-              className="inline-flex min-h-14 items-center justify-center rounded-full border border-[rgba(229,218,255,0.56)] bg-[linear-gradient(135deg,rgba(255,236,236,0.98)_0%,rgba(214,194,255,0.96)_44%,rgba(142,116,255,0.95)_100%)] px-8 py-4 text-base font-semibold text-[#1c1830] shadow-[0_20px_60px_rgba(115,88,232,0.28)]"
+              className="aurora-hover-surface aurora-hover-strong lumora-cta-primary inline-flex min-h-14 items-center justify-center rounded-full px-8 py-4 text-base font-semibold transition duration-300 hover:-translate-y-1"
             >
               무료 꿈해몽 시작하기
             </Link>
@@ -81,7 +81,7 @@ export default function DreamPage() {
             ].map((item) => (
               <div
                 key={item}
-                className="aurora-hover rounded-[22px] border border-white/10 bg-white/6 p-5 text-base text-[var(--foreground-soft)]"
+                className="lumora-inner-card rounded-[22px] border p-5 text-base text-[var(--foreground-soft)]"
               >
                 {item}
               </div>

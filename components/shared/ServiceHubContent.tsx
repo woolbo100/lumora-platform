@@ -32,41 +32,47 @@ export function ServiceHubContent({
   faqClassName,
 }: ServiceHubContentProps) {
   return (
-    <section className="mx-auto mt-20 w-full max-w-5xl px-6 pb-20 sm:px-8 lg:px-0">
-      <div className="space-y-16">
-        <GlassPanel className="aurora-hover-surface aurora-hover flex p-8 sm:p-10">
-          <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-secondary)]">Overview</p>
+    <section className="mx-auto mt-20 w-full max-w-7xl pb-20">
+      <div className="space-y-12 sm:space-y-16">
+        <GlassPanel className="aurora-hover-surface aurora-hover p-6 sm:p-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-label)] sm:text-sm">
+            Overview
+          </p>
           <h2 className="mt-4 font-display text-3xl text-[var(--foreground)] sm:text-4xl">
             {introTitle}
           </h2>
-          <div className="mt-6 space-y-4 text-base leading-8 text-[var(--foreground-soft)] sm:text-lg">
+          <div className="mt-6 max-w-4xl space-y-4 text-base leading-8 text-[var(--foreground-soft)] sm:text-lg">
             {introText.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         </GlassPanel>
 
-        <GlassPanel className="aurora-hover-surface aurora-hover flex p-8 sm:p-10">
-          <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-secondary)]">How It Works</p>
+        <GlassPanel className="aurora-hover-surface aurora-hover p-6 sm:p-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-label)] sm:text-sm">
+            How It Works
+          </p>
           <h2 className="mt-4 font-display text-3xl text-[var(--foreground)] sm:text-4xl">이용 방법</h2>
           <ol className={`mt-8 grid gap-4 md:grid-cols-2 ${stepsClassName ?? ""}`}>
             {steps.map((step, index) => (
               <li
                 key={step}
-                className="aurora-hover rounded-[22px] border border-white/10 bg-white/6 p-5 text-base leading-8 text-[var(--foreground-soft)]"
+                className="lumora-inner-card rounded-[22px] border p-5 text-base leading-8 text-[var(--foreground-soft)]"
               >
-                <span className="mr-2 font-semibold text-[var(--color-secondary)]">{index + 1}.</span>
+                <span className="mr-2 font-semibold text-[var(--color-emphasis)]">{index + 1}.</span>
                 {step}
               </li>
             ))}
           </ol>
         </GlassPanel>
 
-        <GlassPanel className="aurora-hover-surface aurora-hover flex p-8 sm:p-10">
-          <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-secondary)]">Sample Result</p>
+        <GlassPanel className="aurora-hover-surface aurora-hover p-6 sm:p-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-label)] sm:text-sm">
+            Sample Result
+          </p>
           <h2 className="mt-4 font-display text-3xl text-[var(--foreground)] sm:text-4xl">예시 결과</h2>
-          <div className="aurora-hover mt-8 rounded-[24px] border border-white/10 bg-white/6 p-6">
-            <div className="space-y-4 text-base leading-8 text-[var(--foreground-soft)] sm:text-lg">
+          <div className="lumora-inner-card mt-8 rounded-[24px] border p-6 sm:p-7">
+            <div className="max-w-4xl space-y-4 text-base leading-8 text-[var(--foreground-soft)] sm:text-lg">
               {example.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -74,30 +80,34 @@ export function ServiceHubContent({
           </div>
         </GlassPanel>
 
-        <GlassPanel className="aurora-hover-surface aurora-hover flex p-8 sm:p-10">
-          <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-secondary)]">FAQ</p>
+        <GlassPanel className="aurora-hover-surface aurora-hover p-6 sm:p-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-label)] sm:text-sm">
+            FAQ
+          </p>
           <h2 className="mt-4 font-display text-3xl text-[var(--foreground)] sm:text-4xl">
             자주 묻는 질문
           </h2>
-          <div className={`mt-8 space-y-6 ${faqClassName ?? ""}`}>
+          <div className={`mt-8 space-y-4 sm:space-y-5 ${faqClassName ?? ""}`}>
             {faqs.map((faq) => (
               <div
                 key={faq.question}
-                className="aurora-hover rounded-[22px] border border-white/10 bg-white/6 p-5 text-base leading-8 text-[var(--foreground-soft)]"
+                className="lumora-inner-card rounded-[22px] border p-5 text-base leading-8 text-[var(--foreground-soft)] sm:p-6"
               >
-                <p className="font-semibold text-[var(--foreground)]">Q. {faq.question}</p>
-                <p className="mt-2">A. {faq.answer}</p>
+                <p className="font-semibold text-[var(--color-emphasis)]">Q. {faq.question}</p>
+                <p className="mt-2.5 max-w-4xl text-[var(--foreground-soft)]">A. {faq.answer}</p>
               </div>
             ))}
           </div>
         </GlassPanel>
 
         <GlassPanel className="aurora-hover-surface aurora-hover p-8 text-center sm:p-10">
-          <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-secondary)]">Start Now</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-label)] sm:text-sm">
+            Start Now
+          </p>
           <h2 className="mt-4 font-display text-3xl text-[var(--foreground)] sm:text-4xl">
             지금 바로 확인해보세요
           </h2>
-          <p className="mx-auto mt-4 max-w-full text-sm leading-8 text-[var(--foreground-soft)] md:whitespace-nowrap sm:text-base lg:text-lg">
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-8 text-[var(--foreground-soft)] sm:text-base lg:text-lg">
             지금의 흐름을 가볍게 읽어보고, 나에게 닿는 감각을 천천히 확인할 수 있도록 준비했습니다.
           </p>
           <div className="mt-8 flex justify-center">

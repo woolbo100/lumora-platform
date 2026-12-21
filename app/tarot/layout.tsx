@@ -15,9 +15,9 @@ export default function TarotLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="tarot-shell relative min-h-screen overflow-hidden">
       <TarotBackground />
-      <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 pt-32 pb-12 sm:px-8 lg:px-12">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col px-5 pt-32 pb-12 sm:px-8 lg:px-12">
         {children}
       </div>
     </div>

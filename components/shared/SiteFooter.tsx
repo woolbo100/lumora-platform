@@ -10,14 +10,14 @@ const footerLinks = [
 export function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-[rgba(255,255,255,0.1)]">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 py-10 sm:px-8 lg:px-12">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-10 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex flex-col gap-4">
             <Link
               href="/"
               className="flex flex-col transition duration-200 hover:opacity-90"
             >
-              <span className="text-[10px] uppercase tracking-[0.35em] text-[var(--foreground-muted)] opacity-80 sm:text-xs">
+              <span className="text-[10px] uppercase tracking-[0.35em] text-[var(--color-label)] sm:text-xs">
                 AURA · LIGHT · ENERGY
               </span>
               <span className="mt-1 font-display text-2xl tracking-wider bg-clip-text text-transparent bg-gradient-to-br from-white via-[#e5d4ff] to-[#bfa3ff] sm:text-3xl">
@@ -48,7 +48,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col border-t border-white/5 pt-8 lg:flex-row lg:items-center lg:justify-between">
-          <p className="text-xs text-[var(--foreground-muted)] opacity-60">
+          <p className="text-xs text-[var(--foreground-muted)]">
             © 2026 Lumora. All rights reserved.
           </p>
         </div>

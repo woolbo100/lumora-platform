@@ -15,7 +15,7 @@ import { serviceHubContent } from "@/lib/service-hub-content";
 export default function TarotPage() {
   return (
     <div className="mx-auto w-full max-w-7xl">
-      <div className="relative z-10 mx-auto max-w-7xl pb-20 sm:px-8 lg:px-12">
+      <div className="relative z-10 mx-auto w-full pb-20">
         <section className="mx-auto flex min-h-[calc(100vh-9rem)] max-w-3xl flex-col items-center justify-start px-0 pt-28 pb-24 text-center">
           <div className="mb-8 flex h-22 w-22 items-center justify-center rounded-full border border-[var(--color-secondary)]/18 bg-[radial-gradient(circle,rgba(213,195,165,0.18),rgba(255,255,255,0.03))] text-5xl text-[var(--color-secondary)] shadow-[0_0_60px_rgba(122,104,217,0.16)]">
             ✦
@@ -24,7 +24,7 @@ export default function TarotPage() {
           <h1 className="font-display text-6xl leading-none text-[var(--foreground)] [text-shadow:0_0_30px_rgba(213,195,165,0.08)] sm:text-7xl md:text-8xl">
             타로 리딩
           </h1>
-          <p className="mt-5 font-myeongjo text-2xl text-[var(--color-secondary)] sm:text-3xl">
+          <p className="mt-5 font-myeongjo text-2xl text-[var(--color-emphasis)] sm:text-3xl">
             지금 필요한 메시지를 카드로 확인해보세요
           </p>
           <p className="mt-8 max-w-3xl text-lg leading-9 text-[var(--foreground-soft)] sm:text-xl">
@@ -36,7 +36,7 @@ export default function TarotPage() {
           <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row">
             <Link
               href="/tarot/select"
-              className="inline-flex min-h-14 items-center justify-center rounded-full border border-[rgba(229,218,255,0.56)] bg-[linear-gradient(135deg,rgba(255,236,236,0.98)_0%,rgba(214,194,255,0.96)_44%,rgba(142,116,255,0.95)_100%)] px-10 py-4 text-lg font-semibold text-[#1c1830] shadow-[0_22px_70px_rgba(115,88,232,0.32)] transition duration-300 hover:-translate-y-1"
+              className="aurora-hover-surface aurora-hover-strong lumora-cta-primary inline-flex min-h-14 items-center justify-center rounded-full px-10 py-4 text-lg font-semibold transition duration-300 hover:-translate-y-1"
             >
               타로 시작하기
               <span className="ml-3 text-xl" aria-hidden="true">

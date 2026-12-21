@@ -42,7 +42,7 @@ export function AuraCodeDetailPage() {
     <div className="space-y-16 pb-20 lg:space-y-24">
       <section className="relative left-1/2 right-1/2 w-screen -translate-x-1/2 overflow-hidden">
         {/* 오라코드 고유 배경 레이어들을 제거하여 공통 PageBackground 사용 */}
-        <div className="relative z-10 mx-auto flex min-h-[calc(100vh-9rem)] max-w-7xl flex-col justify-center px-6 pt-32 pb-12 sm:px-8 lg:px-12">
+        <div className="relative z-10 mx-auto flex min-h-[calc(100vh-9rem)] max-w-7xl flex-col justify-center px-5 pt-32 pb-12 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-5xl text-center">
             <p className="text-sm uppercase tracking-[0.35em] text-[var(--color-secondary)]">
               Aura Reading
@@ -92,12 +92,12 @@ export function AuraCodeDetailPage() {
                 {chakraHighlights.map((item) => (
                   <div
                     key={item.title}
-                    className="rounded-[24px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03)_56%,rgba(10,12,24,0.22))] p-5"
+                    className="lumora-inner-card rounded-[24px] border p-5"
                   >
-                    <p className="text-xs uppercase tracking-[0.24em] text-white/42">
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--color-label)]">
                       {item.label}
                     </p>
-                    <h3 className="mt-3 text-xl font-semibold text-[var(--foreground)]">
+                    <h3 className="mt-3 text-xl font-semibold text-[var(--color-emphasis)]">
                       {item.title}
                     </h3>
                     <p className="mt-3 text-sm leading-7 text-[var(--foreground-soft)]">
@@ -116,14 +116,14 @@ export function AuraCodeDetailPage() {
                 {readingBenefits.map((item) => (
                   <div
                     key={item}
-                    className="rounded-[22px] border border-white/10 bg-white/6 p-4"
+                    className="lumora-inner-card rounded-[22px] border p-4"
                   >
                     {item}
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8 rounded-[22px] border border-[var(--color-secondary)]/16 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(119,105,190,0.1)_52%,rgba(12,14,28,0.2))] p-5">
+              <div className="lumora-inner-card mt-8 rounded-[22px] border p-5">
                 <p className="text-xs uppercase tracking-[0.24em] text-[var(--color-secondary)]">
                   Start Now
                 </p>

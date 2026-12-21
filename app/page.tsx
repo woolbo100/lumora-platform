@@ -3,6 +3,7 @@ import Image from "next/image";
 import { HeroSplineScene } from "@/components/home/HeroSplineScene";
 import { AdBanner } from "@/components/AdBanner";
 import { CTAButton } from "@/components/shared/CTAButton";
+import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ServiceCard } from "@/components/shared/ServiceCard";
 import { services } from "@/data/services";
 import { createPublicPageMetadata } from "@/lib/seo";
@@ -89,6 +90,43 @@ export default function Home() {
             <ServiceCard {...blogItem} />
           </div>
         ) : null}
+
+        <div className="mt-6">
+          <a
+            href="https://www.baekdohwa.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="백도화 공식 홈페이지 새 탭으로 열기"
+            className="group block h-full w-full"
+          >
+            <GlassPanel
+              variant="plum"
+              className="result-panel-glow aurora-hover-surface aurora-hover-soft flex min-h-[124px] flex-col p-5 transition duration-300 hover:-translate-y-1.5 hover:border-[rgba(216,193,154,0.42)] sm:min-h-[132px] sm:p-6"
+            >
+              <div className="mb-4 flex flex-nowrap items-start justify-between gap-3">
+                <span className="truncate text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-label)]">
+                  BAEKDOHWA · 백도화
+                </span>
+              </div>
+
+              <div className="max-w-3xl space-y-2.5 text-left">
+                <h3 className="break-keep font-display text-2xl text-[#FCF8F3] sm:text-3xl">
+                  나를 이해하고, 사랑의 방향을 다시 쓰다.
+                </h3>
+                <p className="break-keep text-sm leading-6 text-[#EFE7DC]">
+                  왜 나는 늘 비슷한 사랑을 반복할까? 그 이유를 조금 더 깊이 알고 싶다면.
+                </p>
+              </div>
+
+              <div className="mt-auto pt-5">
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-label)] transition duration-300 group-hover:translate-x-1 group-hover:text-[#F2DEC0]">
+                  백도화 만나보기
+                  <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </GlassPanel>
+          </a>
+        </div>
       </section>
     </main >
   );

@@ -83,6 +83,7 @@ export default function AboutPage() {
 
               <p className="mx-auto max-w-2xl break-keep text-base leading-8 text-[var(--foreground-soft)] sm:text-lg">
                 타로 리딩, 연애 패턴, 애착유형, 감정 리딩 등 다양한 무료 콘텐츠를 통해
+                <br />
                 자신의 마음과 관계를 가볍고 즐겁게 탐색할 수 있습니다.
               </p>
             </div>

@@ -53,11 +53,7 @@
 
 .tarot-shell {
   @apply min-h-screen overflow-x-hidden font-serif text-[var(--foreground)];
-  background:
-    radial-gradient(circle at top, rgba(122, 104, 217, 0.16), transparent 28%),
-    radial-gradient(circle at 82% 22%, rgba(120, 162, 255, 0.1), transparent 24%),
-    linear-gradient(to bottom, #0b0a18, #120f28 42%, #0d1020 100%);
-  background-attachment: fixed;
+  background: transparent;
 }
 
 .glass-panel {

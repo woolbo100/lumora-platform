@@ -316,23 +316,25 @@ export default async function EmotionResultPage({ searchParams }: EmotionResultP
             ))}
           </div>
         </div>
-        
-        <BaekdohwaResultCta testKey="emotion" className="mt-8" />
-
-        <ResultDownloadAction 
-          source="감정 리딩"
-          interest="심리"
-          testResult={`${emotionLabel} ${result.intensity}단계`}
-        />
-
-        <ResultShareActions
-          testName="감정 리딩"
-          resultTitle="감정 리딩 결과"
-          resultSummary={`감지된 감정: ${emotionLabel}, 강도: ${result.intensity}단계`}
-          hubUrl="/emotion"
-          restartUrl="/emotion/start"
-        />
       </GlassPanel>
+
+      {/* 2. 백도화 연결 가로형 CTA 카드 */}
+      <BaekdohwaResultCta testKey="emotion" />
+
+      <ResultDownloadAction
+        source="감정 리딩"
+        interest="심리"
+        testResult={`${emotionLabel} ${result.intensity}단계`}
+      />
+
+      {/* 3~5. 공유 및 추천 / 하단 이동 영역 */}
+      <ResultShareActions
+        testName="감정 리딩"
+        resultTitle="감정 리딩 결과"
+        resultSummary={`감지된 감정: ${emotionLabel}, 강도: ${result.intensity}단계`}
+        hubUrl="/emotion"
+        restartUrl="/emotion/start"
+      />
     </main>
   );
 }

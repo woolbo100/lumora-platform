@@ -218,7 +218,7 @@ export function LoveCodeResultPanel({ result }: LoveCodeResultPanelProps) {
       </section>
 
       {/* 공유 및 하단 내비게이션 */}
-      <section className="w-full mt-10">
+      <section className="w-full">
         <ResultShareActions
           testName="러브코드 분석"
           resultTitle={`${result.mySignLabel} × ${result.partnerSignLabel} 궁합`}

@@ -45,22 +45,20 @@ function getInitialAttachmentRuntimeState(): AttachmentRuntimeState {
 
 export function AttachmentCodeExperience() {
   const router = useRouter();
-  const [state, setState] = useState<AttachmentRuntimeState>(
-    getInitialAttachmentRuntimeState,
-  );
+  const [state, setState] = useState<AttachmentRuntimeState>(initialState);
   const [hasEnteredExperience, setHasEnteredExperience] = useState(true);
+
+  useEffect(() => {
+    setState(getInitialAttachmentRuntimeState());
+  }, []);
+
   const totalQuestions = attachmentQuestions.length;
   const currentQuestion = attachmentQuestions[Math.min(state.currentIndex, totalQuestions - 1)];
-  const progress = Math.min(((state.currentIndex + 1) / totalQuestions) * 100, 100);
+  const progress = Math.min(((Math.min(state.currentIndex, totalQuestions - 1) + 1) / totalQuestions) * 100, 100);
   const selectedOption = currentQuestion
     ? getSelectedAttachmentOption(state.answers, currentQuestion.id)
     : undefined;
-
-  useEffect(() => {
-    if (state.completed && state.resultType) {
-      router.push(`/attachment-code/result?type=${state.resultType}`);
-    }
-  }, [router, state.completed, state.resultType]);
+  const hasCompletedResult = Boolean(state.completed && state.resultType);
 
   function persist(nextState: AttachmentRuntimeState) {
     setState(nextState);
@@ -68,26 +66,33 @@ export function AttachmentCodeExperience() {
   }
 
   function handleSelectOption(questionId: number, option: AttachmentOption) {
+    const baseAnswers = hasCompletedResult ? {} : state.answers;
+    const baseIndex = hasCompletedResult ? 0 : state.currentIndex;
     const nextAnswers = {
-      ...state.answers,
+      ...baseAnswers,
       [questionId]: option,
     };
     const nextResult = calculateAttachmentResult(nextAnswers);
     const completed = Object.keys(nextAnswers).length >= totalQuestions;
     const nextState: AttachmentRuntimeState = {
-      currentIndex: Math.min(state.currentIndex + 1, totalQuestions),
+      currentIndex: Math.min(baseIndex + 1, totalQuestions),
       answers: nextAnswers,
       resultType: completed ? nextResult.topType : null,
       completed,
     };
 
     persist(nextState);
+
+    if (completed && nextState.resultType) {
+      router.push(`/attachment-code/result?type=${nextState.resultType}`);
+    }
   }
 
   function moveToPreviousQuestion() {
     persist({
       ...state,
       currentIndex: Math.max(state.currentIndex - 1, 0),
+      completed: false,
     });
   }
 
@@ -154,8 +159,33 @@ export function AttachmentCodeExperience() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-      <GlassPanel className="border-[var(--color-secondary)]/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.1),rgba(10,13,28,0.35))] p-8">
+    <div className="flex flex-col gap-6">
+      {hasCompletedResult ? (
+        <div className="lumora-inner-card flex flex-wrap items-center justify-between gap-4 rounded-[22px] border px-5 py-4">
+          <p className="text-sm text-[var(--foreground-soft)]">
+            이전에 완료한 애착유형 결과가 저장되어 있습니다. 바로 확인하거나 새로 테스트할 수 있어요.
+          </p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => router.push(`/attachment-code/result?type=${state.resultType}`)}
+              className="inline-flex min-h-9 items-center justify-center rounded-full border border-[rgba(220,197,255,0.4)] bg-[rgba(220,197,255,0.12)] px-4 py-1.5 text-xs font-semibold text-[var(--color-emphasis)] transition hover:bg-[rgba(220,197,255,0.2)]"
+            >
+              이전 결과 보기
+            </button>
+            <button
+              type="button"
+              onClick={resetRuntimeState}
+              className="inline-flex min-h-9 items-center justify-center rounded-full border border-white/18 px-4 py-1.5 text-xs font-semibold text-[var(--foreground-soft)] transition hover:border-white/32 hover:text-[var(--foreground)]"
+            >
+              새로 시작하기
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+      <GlassPanel className="order-2 border-[var(--color-secondary)]/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.1),rgba(10,13,28,0.35))] p-8 lg:order-1">
         <p className="text-xs uppercase tracking-[0.3em] text-[var(--color-secondary)]">
           Attachment Code
         </p>
@@ -195,7 +225,7 @@ export function AttachmentCodeExperience() {
         </div>
       </GlassPanel>
 
-      <GlassPanel className="p-8 sm:p-10">
+      <GlassPanel className="order-1 p-8 sm:p-10 lg:order-2">
         <p className="text-sm uppercase tracking-[0.3em] text-white/50">
           Question {currentQuestion.id}
         </p>
@@ -219,9 +249,6 @@ export function AttachmentCodeExperience() {
                 }`}
               >
                 <span className="block text-base leading-7 text-[var(--foreground)]">{option.text}</span>
-                <span className="mt-2 block text-xs uppercase tracking-[0.25em] text-white/40">
-                  {option.type}
-                </span>
               </button>
             );
           })}
@@ -248,6 +275,7 @@ export function AttachmentCodeExperience() {
           </button>
         </div>
       </GlassPanel>
+    </div>
     </div>
   );
 }

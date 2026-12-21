@@ -40,13 +40,10 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
         </div>
 
         <div className="flex flex-1 flex-col">
-          <p className="text-xs uppercase tracking-[0.32em] text-[var(--foreground-muted)]">
-            {getBlogHeroLabel(post.category)}
-          </p>
-          <h2 className="mt-4 line-clamp-2 min-h-[5.5rem] font-display text-2xl leading-tight text-[var(--foreground)]">
+          <h2 className="line-clamp-2 min-h-[3.5rem] break-keep font-display text-2xl leading-tight text-[var(--foreground)]">
             {post.title}
           </h2>
-          <p className="mt-4 line-clamp-3 min-h-[5.25rem] text-sm leading-7 text-[var(--foreground-soft)]">
+          <p className="mt-3 line-clamp-3 min-h-[5.25rem] break-keep text-sm leading-7 text-[var(--foreground-soft)]">
             {excerpt}
           </p>
         </div>

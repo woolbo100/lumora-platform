@@ -98,7 +98,7 @@ export function DreamStartForm() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[0.84fr_1.16fr]">
-      <GlassPanel className="border-[var(--color-secondary)]/18 bg-[linear-gradient(180deg,rgba(255,255,255,0.11),rgba(10,13,28,0.35))] p-8 sm:p-10">
+      <GlassPanel className="order-2 border-[var(--color-secondary)]/18 bg-[linear-gradient(180deg,rgba(255,255,255,0.11),rgba(10,13,28,0.35))] p-8 sm:p-10 lg:order-1">
         <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-secondary)]">
           Dream Flow
         </p>
@@ -122,7 +122,7 @@ export function DreamStartForm() {
         </div>
       </GlassPanel>
 
-      <GlassPanel className="p-8 sm:p-10">
+      <GlassPanel className="order-1 p-8 sm:p-10 lg:order-2">
         <p className="text-sm uppercase tracking-[0.3em] text-white/50">Start</p>
         <h1 className="mt-4 font-display text-5xl text-[var(--foreground)] sm:text-6xl">
           무료 꿈해몽 시작

@@ -46,14 +46,14 @@ export default function Home() {
                 {"루모라, 아우라와 빛이 만나는 지점\n당신의 마음을 읽고 흐름을 비추는 공간"}
               </p>
             </div>
-            <p className="mx-auto max-w-3xl text-base leading-8 text-[var(--foreground-soft)] sm:text-lg">
+            <p className="mx-auto max-w-3xl break-keep text-base leading-8 text-[var(--foreground-soft)] sm:text-lg">
               루모라는 감정의 결, 분위기의 흐름, 그리고 당신만의 매력을
-              더 깊고 섬세하게 비춰주는 공간입니다.
+              더 깊고 섬세하게 비춰줍니다.
             </p>
           </div>
 
           <div className="relative z-10 mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <CTAButton href="/saju">
+            <CTAButton href="/#services">
               나의 코드 열기
             </CTAButton>
             <CTAButton href="/blog" variant="secondary">
@@ -114,13 +114,13 @@ export default function Home() {
                   나를 이해하고, 사랑의 방향을 다시 쓰다.
                 </h3>
                 <p className="break-keep text-sm leading-6 text-[#EFE7DC]">
-                  왜 나는 늘 비슷한 사랑을 반복할까? 그 이유를 조금 더 깊이 알고 싶다면.
+                  왜 나는 늘 비슷한 사랑과 고민을 반복할까? 무료 테스트를 넘어, 내 기질과 관계의 원인을 심층 리포트와 가이드로 확인해 보세요.
                 </p>
               </div>
 
               <div className="mt-auto pt-5">
                 <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-label)] transition duration-300 group-hover:translate-x-1 group-hover:text-[#F2DEC0]">
-                  백도화 만나보기
+                  백도화 심층 리포트 보기
                   <span aria-hidden="true">→</span>
                 </span>
               </div>

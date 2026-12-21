@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { CTAButton } from "@/components/shared/CTAButton";
 import { GlassPanel } from "@/components/shared/GlassPanel";
@@ -44,10 +44,33 @@ function readStoredResult(): {
 }
 
 export function AuraResult() {
-  const [stored, setStored] = useState(readStoredResult);
+  const [stored, setStored] = useState<{
+    result: AuraComputedResult | null;
+    answeredCount: number;
+  }>({ result: null, answeredCount: 0 });
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    setStored(readStoredResult());
+    setIsLoaded(true);
+  }, []);
+
   const recommended = services.filter((service) =>
     ["/emotion", "/attachment-code", "/relationship-pattern", "/tarot"].includes(service.href),
   );
+
+  if (!isLoaded) {
+    return (
+      <GlassPanel className="result-panel-glow p-8 text-center sm:p-10">
+        <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-label)]">
+          Aura Result
+        </p>
+        <p className="mt-4 text-base text-[var(--foreground-soft)]">
+          오라 리포트를 불러오는 중입니다...
+        </p>
+      </GlassPanel>
+    );
+  }
 
   if (!stored.result) {
     return (
@@ -89,9 +112,9 @@ export function AuraResult() {
           <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-secondary)]">
             Aura Report
           </p>
-          <h1 className="mt-4 break-keep font-display text-4xl text-[var(--foreground)] sm:text-6xl">
+          <h2 className="mt-4 break-keep font-display text-4xl text-[var(--foreground)] sm:text-6xl">
             당신의 오라 코드
-          </h1>
+          </h2>
           <p className="mt-5 max-w-3xl break-keep text-base leading-8 text-[var(--foreground-soft)] sm:text-lg">
             {result.summary}
           </p>
@@ -136,14 +159,6 @@ export function AuraResult() {
               <p className="mt-3 leading-8 text-[var(--foreground-soft)]">{result.flowMessage}</p>
             </div>
           </div>
-
-          <ResultShareActions
-            testName="오라코드 테스트"
-            resultTitle={result.mainAura.name}
-            resultSummary={result.summary}
-            hubUrl="/aura-code"
-            restartUrl="/aura-code/test"
-          />
         </GlassPanel>
 
         <GlassPanel className="result-panel-glow p-8">
@@ -242,21 +257,30 @@ export function AuraResult() {
 
       <BaekdohwaResultCta testKey="aura-code" />
 
-      <section className="space-y-6">
-        <div className="max-w-3xl space-y-3">
-          <p className="text-sm uppercase tracking-[0.32em] text-[var(--color-secondary)]">
-            Recommended
-          </p>
-          <h2 className="font-display text-4xl text-[var(--foreground)] sm:text-5xl">
-            추천 서비스
-          </h2>
-        </div>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {recommended.map((service) => (
-            <ServiceCard key={service.href} {...service} />
-          ))}
-        </div>
-      </section>
+      <ResultShareActions
+        testName="오라코드 테스트"
+        resultTitle={result.mainAura.name}
+        resultSummary={result.summary}
+        hubUrl="/aura-code"
+        restartUrl="/aura-code/test"
+        nextSection={
+          <section className="space-y-6">
+            <div className="max-w-3xl space-y-3">
+              <p className="text-sm uppercase tracking-[0.32em] text-[var(--color-label)]">
+                Recommended
+              </p>
+              <h2 className="font-display text-4xl text-[var(--foreground)] sm:text-5xl">
+                추천 서비스
+              </h2>
+            </div>
+            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+              {recommended.map((service) => (
+                <ServiceCard key={service.href} {...service} />
+              ))}
+            </div>
+          </section>
+        }
+      />
     </div>
   );
 }

@@ -37,7 +37,7 @@ export default function NewHeader() {
       <div
         className={`absolute inset-0 -z-10 border-b transition-all duration-500 ease-out ${
           scrolled
-            ? "border-[#a488ff]/15 bg-[rgba(8,5,20,0.75)] backdrop-blur-lg"
+            ? "border-[#a488ff]/20 bg-[rgba(10,7,24,0.88)] backdrop-blur-xl"
             : "border-transparent bg-transparent backdrop-blur-none"
         }`}
       />

@@ -14,9 +14,9 @@ import { serviceHubContent } from "@/lib/service-hub-content";
 
 export default function TarotPage() {
   return (
-    <div className="mx-auto w-full max-w-7xl">
-      <div className="relative z-10 mx-auto w-full pb-20">
-        <section className="mx-auto flex min-h-[calc(100vh-9rem)] max-w-3xl flex-col items-center justify-start px-0 pt-28 pb-24 text-center">
+    <main className="mx-auto w-full max-w-7xl">
+      <div className="relative z-10 mx-auto w-full pb-16">
+        <section className="mx-auto flex min-h-[520px] max-w-3xl flex-col items-center justify-start px-0 pt-16 pb-14 text-center sm:pt-20 sm:pb-16">
           <div className="mb-8 flex h-22 w-22 items-center justify-center rounded-full border border-[var(--color-secondary)]/18 bg-[radial-gradient(circle,rgba(213,195,165,0.18),rgba(255,255,255,0.03))] text-5xl text-[var(--color-secondary)] shadow-[0_0_60px_rgba(122,104,217,0.16)]">
             ✦
           </div>
@@ -52,10 +52,10 @@ export default function TarotPage() {
           </div>
         </section>
 
-        <div className="-mt-6 sm:-mt-10">
+        <div className="mt-4">
           <ServiceHubContent {...serviceHubContent.tarot} />
         </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -55,19 +55,18 @@ type AuraTestClientProps = {
 
 export function AuraTestClient({ embedded = false }: AuraTestClientProps) {
   const router = useRouter();
-  const [state, setState] = useState<RuntimeState>(getInitialState);
-  const [started, setStarted] = useState(embedded);
-
-  const currentQuestion = auraQuestions[Math.min(state.currentIndex, auraQuestions.length - 1)];
-  const progress = ((state.currentIndex + 1) / auraQuestions.length) * 100;
-  const selectedValue = currentQuestion ? state.answers[currentQuestion.id] : undefined;
-  const hasProgress = Object.keys(state.answers).length > 0;
+  const [state, setState] = useState<RuntimeState>(initialState);
+  const [started, setStarted] = useState(true);
 
   useEffect(() => {
-    if (state.completed && state.result) {
-      router.push("/aura-code/result");
-    }
-  }, [router, state.completed, state.result]);
+    setState(getInitialState());
+  }, []);
+
+  const currentQuestion = auraQuestions[Math.min(state.currentIndex, auraQuestions.length - 1)];
+  const progress = ((Math.min(state.currentIndex, auraQuestions.length - 1) + 1) / auraQuestions.length) * 100;
+  const selectedValue = currentQuestion ? state.answers[currentQuestion.id] : undefined;
+  const hasProgress = Object.keys(state.answers).length > 0;
+  const hasCompletedResult = Boolean(state.completed && state.result);
 
   function persist(nextState: RuntimeState) {
     setState(nextState);
@@ -79,31 +78,39 @@ export function AuraTestClient({ embedded = false }: AuraTestClientProps) {
       return;
     }
 
+    const baseAnswers = hasCompletedResult ? {} : state.answers;
+    const baseIndex = hasCompletedResult ? 0 : state.currentIndex;
     const nextAnswers = {
-      ...state.answers,
+      ...baseAnswers,
       [currentQuestion.id]: value,
     };
     const completed = Object.keys(nextAnswers).length >= auraQuestions.length;
+    const computed = completed ? calculateAuraResult(nextAnswers) : null;
 
     persist({
-      currentIndex: Math.min(state.currentIndex + 1, auraQuestions.length),
+      currentIndex: Math.min(baseIndex + 1, auraQuestions.length),
       answers: nextAnswers,
-      result: completed ? calculateAuraResult(nextAnswers) : null,
+      result: computed,
       completed,
     });
+
+    if (completed && computed) {
+      router.push("/aura-code/result");
+    }
   }
 
   function goPrev() {
     persist({
       ...state,
       currentIndex: Math.max(0, state.currentIndex - 1),
+      completed: false,
     });
   }
 
   function resetAll() {
     window.localStorage.removeItem(STORAGE_KEY);
     setState(initialState);
-    setStarted(embedded);
+    setStarted(true);
   }
 
   if (!currentQuestion) {
@@ -153,8 +160,33 @@ export function AuraTestClient({ embedded = false }: AuraTestClientProps) {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
-      <GlassPanel className="p-8">
+    <div className="flex flex-col gap-6">
+      {hasCompletedResult ? (
+        <div className="lumora-inner-card flex flex-wrap items-center justify-between gap-4 rounded-[22px] border px-5 py-4">
+          <p className="text-sm text-[var(--foreground-soft)]">
+            이전에 완료한 오라코드 결과가 저장되어 있습니다. 바로 확인하거나 새로 테스트할 수 있어요.
+          </p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => router.push("/aura-code/result")}
+              className="inline-flex min-h-9 items-center justify-center rounded-full border border-[rgba(220,197,255,0.4)] bg-[rgba(220,197,255,0.12)] px-4 py-1.5 text-xs font-semibold text-[var(--color-emphasis)] transition hover:bg-[rgba(220,197,255,0.2)]"
+            >
+              이전 결과 보기
+            </button>
+            <button
+              type="button"
+              onClick={resetAll}
+              className="inline-flex min-h-9 items-center justify-center rounded-full border border-white/18 px-4 py-1.5 text-xs font-semibold text-[var(--foreground-soft)] transition hover:border-white/32 hover:text-[var(--foreground)]"
+            >
+              새로 시작하기
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
+      <GlassPanel className="order-2 p-8 lg:order-1">
         <p className="text-xs uppercase tracking-[0.3em] text-[var(--color-secondary)]">
           Question Flow
         </p>
@@ -194,7 +226,7 @@ export function AuraTestClient({ embedded = false }: AuraTestClientProps) {
         </div>
       </GlassPanel>
 
-      <GlassPanel className="p-8 sm:p-10">
+      <GlassPanel className="order-1 p-8 sm:p-10 lg:order-2">
         <p className="text-sm uppercase tracking-[0.3em] text-white/50">
           Question {currentQuestion.id}
         </p>
@@ -216,10 +248,7 @@ export function AuraTestClient({ embedded = false }: AuraTestClientProps) {
                     : "border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03)_58%,rgba(12,14,28,0.22))] hover:border-[var(--color-primary)]/45 hover:bg-white/10"
                 }`}
               >
-                <span className="block text-lg font-semibold text-[var(--foreground)]">
-                  {option.value}
-                </span>
-                <span className="mt-2 block text-sm leading-7 text-[var(--foreground-soft)]">
+                <span className="block text-base font-medium leading-7 text-[var(--foreground)]">
                   {option.label}
                 </span>
               </button>
@@ -248,6 +277,7 @@ export function AuraTestClient({ embedded = false }: AuraTestClientProps) {
           </button>
         </div>
       </GlassPanel>
+    </div>
     </div>
   );
 }

@@ -69,45 +69,53 @@ export function BlogBaekdohwaCta({ postSlug, cta }: BlogBaekdohwaCtaProps) {
   };
 
   return (
-    <div ref={containerRef}>
-      <GlassPanel className="p-6 sm:p-8 lg:p-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          {cta.productImageUrl ? (
-            <div className="mx-auto w-full max-w-[200px] shrink-0 overflow-hidden rounded-2xl border border-white/12 bg-white/5 shadow-lg md:mx-0 md:w-40">
-              <img
-                src={cta.productImageUrl}
-                alt={cta.productName}
-                loading="lazy"
-                className="aspect-[4/3] h-full w-full object-cover"
-              />
+    <div ref={containerRef} className="w-full">
+      <GlassPanel
+        variant="plum"
+        className="result-panel-glow p-6 transition duration-300 hover:border-[rgba(216,193,154,0.4)] sm:p-8 lg:p-10"
+      >
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between lg:gap-8">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center md:flex-1">
+            {cta.productImageUrl ? (
+              <div className="mx-auto w-full max-w-[200px] shrink-0 overflow-hidden rounded-2xl border border-[rgba(216,193,154,0.24)] bg-black/20 shadow-lg sm:mx-0 sm:w-36 md:w-40">
+                <img
+                  src={cta.productImageUrl}
+                  alt={cta.productName}
+                  loading="lazy"
+                  className="aspect-[4/3] h-full w-full object-cover"
+                />
+              </div>
+            ) : null}
+
+            <div className="flex-1 space-y-2.5 text-left">
+              <span className="inline-flex rounded-full border border-[rgba(216,193,154,0.34)] bg-[rgba(216,193,154,0.1)] px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[var(--color-label)]">
+                BAEKDOHWA · {cta.productName}
+              </span>
+
+              <h2 className="break-keep font-display text-2xl leading-snug text-[#FCF8F3] sm:text-[1.75rem]">
+                {cta.title}
+              </h2>
+
+              <p className="max-w-2xl break-keep text-sm leading-7 text-[#EFE7DC] sm:text-base">
+                {cta.subtitle}
+              </p>
             </div>
-          ) : null}
+          </div>
 
-          <div className="flex-1 space-y-2.5">
-            <span className="inline-flex rounded-full border border-[var(--color-secondary)]/30 bg-[var(--color-secondary)]/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[var(--color-secondary)]">
-              BAEKDOHWA · {cta.productName}
-            </span>
-
-            <h2 className="break-keep font-display text-2xl leading-snug text-[var(--foreground)] sm:text-[1.85rem]">
-              {cta.title}
-            </h2>
-
-            <p className="break-keep text-sm leading-7 text-[var(--foreground-soft)] sm:text-base">
-              {cta.subtitle}
-            </p>
-
-            <div className="pt-2">
-              <a
-                href={cta.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                referrerPolicy="no-referrer"
-                onClick={handleClick}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[rgba(235,214,255,0.48)] bg-[linear-gradient(135deg,rgba(255,239,246,0.97),rgba(214,191,255,0.95)_48%,rgba(147,114,242,0.95))] px-6 py-3 text-sm font-semibold tracking-wide text-[#1c1732] shadow-[0_12px_28px_rgba(104,76,204,0.28)] transition duration-200 hover:-translate-y-0.5 hover:brightness-105"
-              >
-                {cta.buttonLabel} →
-              </a>
-            </div>
+          <div className="shrink-0 md:pl-2">
+            <a
+              href={cta.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              referrerPolicy="no-referrer"
+              onClick={handleClick}
+              className="aurora-hover-surface aurora-hover-strong lumora-cta-primary inline-flex min-h-13 w-full items-center justify-center whitespace-nowrap rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition duration-200 hover:-translate-y-0.5 md:w-auto sm:text-base"
+            >
+              {cta.buttonLabel}
+              <span className="ml-2" aria-hidden="true">
+                →
+              </span>
+            </a>
           </div>
         </div>
       </GlassPanel>

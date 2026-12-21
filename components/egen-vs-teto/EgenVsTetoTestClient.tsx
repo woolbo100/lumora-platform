@@ -66,7 +66,7 @@ export function EgenVsTetoTestClient() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
-      <GlassPanel className="border-[var(--color-secondary)]/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.1),rgba(10,13,28,0.35))] p-8">
+      <GlassPanel className="order-2 border-[var(--color-secondary)]/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.1),rgba(10,13,28,0.35))] p-8 lg:order-1">
         <p className="text-xs uppercase tracking-[0.3em] text-[var(--color-secondary)]">
           Egen vs Teto Test
         </p>
@@ -105,7 +105,7 @@ export function EgenVsTetoTestClient() {
         </div>
       </GlassPanel>
 
-      <GlassPanel className="p-8 sm:p-10">
+      <GlassPanel className="order-1 p-8 sm:p-10 lg:order-2">
         <p className="text-sm uppercase tracking-[0.3em] text-white/50">
           Question {currentQuestion.id}
         </p>

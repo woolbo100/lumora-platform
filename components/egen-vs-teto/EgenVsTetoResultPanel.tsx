@@ -19,17 +19,19 @@ export function EgenVsTetoResultPanel({ result }: EgenVsTetoResultPanelProps) {
     "transition duration-300 hover:border-[rgba(214,194,255,0.28)] hover:shadow-[0_0_0_1px_rgba(214,194,255,0.08),0_0_22px_rgba(126,98,236,0.12)]";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.08fr_0.92fr]">
-      <div className="flex flex-col gap-6">
+    <div className="flex w-full flex-col gap-8">
+      {/* 1. 테스트 분석 결과 영역 */}
+      <div className="grid gap-6 lg:grid-cols-[1.08fr_0.92fr]">
+        <div className="flex min-w-0 flex-col gap-6">
         <GlassPanel
           className={`${panelGlowClassName} border-[var(--color-secondary)]/18 bg-[linear-gradient(180deg,rgba(255,255,255,0.11),rgba(10,13,28,0.34))] p-8 sm:p-10`}
         >
           <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-secondary)]">
             Egen vs Teto Result
           </p>
-          <h1 className="mt-4 font-display text-5xl text-[var(--foreground)] sm:text-6xl">
+          <h2 className="mt-4 font-display text-5xl text-[var(--foreground)] sm:text-6xl">
             {result.title}
-          </h1>
+          </h2>
           <p className="mt-5 text-lg leading-8 text-[var(--foreground-soft)]">{result.subtitle}</p>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -56,37 +58,40 @@ export function EgenVsTetoResultPanel({ result }: EgenVsTetoResultPanelProps) {
             <p className="mt-3 text-lg leading-8 text-[var(--foreground)]">{result.tip}</p>
           </div>
         </GlassPanel>
-
-        <ResultShareActions
-          testName="연애 본능 테스트"
-          resultTitle={result.title}
-          resultSummary={result.subtitle}
-          hubUrl="/egen-vs-teto"
-          restartUrl="/egen-vs-teto/test"
-        />
       </div>
 
-      <div className="grid gap-6 content-start">
+      <div className="grid min-w-0 gap-6 content-start">
         <GlassPanel className={`${panelGlowClassName} p-8`}>
           <p className="text-sm uppercase tracking-[0.3em] text-white/50">Strengths & Caution</p>
           <div className="mt-6 grid gap-4">
             {result.strengths.map((strength) => (
               <div
                 key={strength}
-                className={`${cardGlowClassName} rounded-[22px] border border-white/10 bg-white/6 p-5`}
+                className="result-card-glow rounded-[22px] border p-5"
               >
                 <p className="leading-7 text-[var(--foreground-soft)]">• {strength}</p>
               </div>
             ))}
-            <div className={`${cardGlowClassName} rounded-[22px] border border-white/10 bg-white/6 p-5`}>
+            <div className="result-card-glow rounded-[22px] border p-5">
               <p className="text-xs uppercase tracking-[0.24em] text-white/42">주의할 점</p>
               <p className="mt-3 leading-7 text-[var(--foreground-soft)]">• {result.caution}</p>
             </div>
           </div>
         </GlassPanel>
-
-        <BaekdohwaResultCta testKey="egen-vs-teto" compact />
       </div>
+      </div>
+
+      {/* 2. 백도화 연결 가로형 CTA 카드 */}
+      <BaekdohwaResultCta testKey="egen-vs-teto" />
+
+      {/* 3~5. 공유 및 추천 / 하단 이동 영역 */}
+      <ResultShareActions
+        testName="연애 본능 테스트"
+        resultTitle={result.title}
+        resultSummary={result.subtitle}
+        hubUrl="/egen-vs-teto"
+        restartUrl="/egen-vs-teto/test"
+      />
     </div>
   );
 }

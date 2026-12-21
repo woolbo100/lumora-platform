@@ -111,7 +111,7 @@ export function AttractionCodeExperience() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-      <GlassPanel className="border-[var(--color-secondary)]/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(27,17,38,0.3)_45%,rgba(10,13,28,0.35))] p-8">
+      <GlassPanel className="order-2 border-[var(--color-secondary)]/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(27,17,38,0.3)_45%,rgba(10,13,28,0.35))] p-8 lg:order-1">
         <p className="text-xs uppercase tracking-[0.3em] text-[var(--color-secondary)]">
           Attraction Reading
         </p>
@@ -152,7 +152,7 @@ export function AttractionCodeExperience() {
         </div>
       </GlassPanel>
 
-      <GlassPanel className="p-8 sm:p-10">
+      <GlassPanel className="order-1 p-8 sm:p-10 lg:order-2">
         <p className="text-sm uppercase tracking-[0.3em] text-white/50">
           Question {currentQuestion.id}
         </p>

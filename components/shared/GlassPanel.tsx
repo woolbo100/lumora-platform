@@ -32,7 +32,7 @@ export function GlassPanel({
     >
       <div className={`pointer-events-none absolute inset-0 ${glowOverlayClassName}`} />
       <div className={`pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent ${topHighlightClassName} to-transparent`} />
-      <div className="relative">{children}</div>
+      <div className="relative flex h-full flex-col">{children}</div>
     </div>
   );
 }

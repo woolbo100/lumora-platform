@@ -87,11 +87,11 @@ export function ServiceHubContent({
           <h2 className="mt-4 font-display text-3xl text-[var(--foreground)] sm:text-4xl">
             자주 묻는 질문
           </h2>
-          <div className={`mt-8 space-y-4 sm:space-y-5 ${faqClassName ?? ""}`}>
+          <div className={`mt-8 grid gap-4 sm:gap-5 ${faqClassName ?? ""}`}>
             {faqs.map((faq) => (
               <div
                 key={faq.question}
-                className="lumora-inner-card rounded-[22px] border p-5 text-base leading-8 text-[var(--foreground-soft)] sm:p-6"
+                className="lumora-inner-card flex h-full flex-col rounded-[22px] border p-5 text-base leading-8 text-[var(--foreground-soft)] sm:p-6"
               >
                 <p className="font-semibold text-[var(--color-emphasis)]">Q. {faq.question}</p>
                 <p className="mt-2.5 max-w-4xl text-[var(--foreground-soft)]">A. {faq.answer}</p>

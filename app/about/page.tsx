@@ -149,7 +149,9 @@ export default function AboutPage() {
             </div>
 
             <p className="mx-auto mt-10 max-w-xl break-keep text-xs leading-6 text-[var(--foreground-muted)] sm:text-sm">
-              루모라의 콘텐츠는 자기성찰과 즐거움을 위한 것으로, 전문적인 심리검사나 진단을 대체하지 않습니다.
+              루모라의 콘텐츠는 자기성찰과 즐거움을 위한 것으로,
+              <br />
+              전문적인 심리검사나 진단을 대체하지 않습니다.
             </p>
           </div>
         </GlassPanel>

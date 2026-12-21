@@ -54,22 +54,23 @@ function getInitialAttractionState(): AttractionRuntimeState {
 
 export function AttractionCodeExperience() {
   const router = useRouter();
-  const [state, setState] = useState<AttractionRuntimeState>(
-    getInitialAttractionState,
-  );
-  const totalQuestions = attractionQuestions.length;
-  const currentQuestion =
-    attractionQuestions[Math.min(state.currentIndex, totalQuestions - 1)];
-  const progress = Math.min(((state.currentIndex + 1) / totalQuestions) * 100, 100);
-  const selectedOption = currentQuestion
-    ? getSelectedAttractionOption(state.answers, currentQuestion.id)
-    : undefined;
+  const [state, setState] = useState<AttractionRuntimeState>(initialState);
 
   useEffect(() => {
-    if (state.completed && state.resultType) {
-      router.push(`/attraction-code/result?type=${state.resultType}`);
-    }
-  }, [router, state.completed, state.resultType]);
+    setState(getInitialAttractionState());
+  }, []);
+
+  const totalQuestions = attractionQuestions.length;
+  const hasCompletedResult = Boolean(state.completed && state.resultType);
+  const displayIndex = hasCompletedResult
+    ? 0
+    : Math.min(state.currentIndex, totalQuestions - 1);
+  const currentQuestion = attractionQuestions[displayIndex];
+  const progress = Math.min(((displayIndex + 1) / totalQuestions) * 100, 100);
+  const selectedOption =
+    !hasCompletedResult && currentQuestion
+      ? getSelectedAttractionOption(state.answers, currentQuestion.id)
+      : undefined;
 
   function persist(nextState: AttractionRuntimeState) {
     setState(nextState);
@@ -77,26 +78,43 @@ export function AttractionCodeExperience() {
   }
 
   function handleSelectOption(questionId: number, option: AttractionOption) {
-    const nextAnswers = {
-      ...state.answers,
+    const baseAnswers = hasCompletedResult ? {} : state.answers;
+    const nextAnswers: AttractionAnswerMap = {
+      ...baseAnswers,
       [questionId]: option,
     };
+    const unansweredIndex = attractionQuestions.findIndex(
+      (q) => nextAnswers[q.id] === undefined,
+    );
+    const completed = unansweredIndex === -1;
     const nextResult = calculateAttractionResult(nextAnswers);
-    const completed = Object.keys(nextAnswers).length >= totalQuestions;
+    const nextIndex = completed
+      ? totalQuestions
+      : displayIndex + 1 < totalQuestions
+        ? displayIndex + 1
+        : unansweredIndex;
     const nextState: AttractionRuntimeState = {
-      currentIndex: Math.min(state.currentIndex + 1, totalQuestions),
+      currentIndex: nextIndex,
       answers: nextAnswers,
       resultType: completed ? nextResult.topType : null,
       completed,
     };
 
     persist(nextState);
+
+    if (completed && nextState.resultType) {
+      router.push(`/attraction-code/result?type=${nextState.resultType}`);
+    }
   }
 
   function moveToPreviousQuestion() {
+    if (hasCompletedResult) {
+      return;
+    }
     persist({
       ...state,
-      currentIndex: Math.max(state.currentIndex - 1, 0),
+      currentIndex: Math.max(displayIndex - 1, 0),
+      completed: false,
     });
   }
 
@@ -110,7 +128,32 @@ export function AttractionCodeExperience() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+    <div className="flex flex-col gap-6">
+      {hasCompletedResult ? (
+        <div className="lumora-inner-card flex flex-wrap items-center justify-between gap-4 rounded-[22px] border px-5 py-4">
+          <p className="text-sm text-[var(--foreground-soft)]">
+            이전에 완료한 매력 코드 결과가 저장되어 있습니다. 바로 확인하거나 새로 테스트할 수 있어요.
+          </p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => router.push(`/attraction-code/result?type=${state.resultType}`)}
+              className="inline-flex min-h-9 items-center justify-center rounded-full border border-[rgba(220,197,255,0.4)] bg-[rgba(220,197,255,0.12)] px-4 py-1.5 text-xs font-semibold text-[var(--color-emphasis)] transition hover:bg-[rgba(220,197,255,0.2)]"
+            >
+              이전 결과 보기
+            </button>
+            <button
+              type="button"
+              onClick={resetRuntimeState}
+              className="inline-flex min-h-9 items-center justify-center rounded-full border border-white/18 px-4 py-1.5 text-xs font-semibold text-[var(--foreground-soft)] transition hover:border-white/32 hover:text-[var(--foreground)]"
+            >
+              새로 시작하기
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
       <GlassPanel className="order-2 border-[var(--color-secondary)]/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(27,17,38,0.3)_45%,rgba(10,13,28,0.35))] p-8 lg:order-1">
         <p className="text-xs uppercase tracking-[0.3em] text-[var(--color-secondary)]">
           Attraction Reading
@@ -129,7 +172,7 @@ export function AttractionCodeExperience() {
           <div className="flex items-center justify-between text-sm text-white/65">
             <span>진행률</span>
             <span>
-              {Math.min(state.currentIndex + 1, totalQuestions)} / {totalQuestions}
+              {displayIndex + 1} / {totalQuestions}
             </span>
           </div>
           <div className="h-2 rounded-full bg-white/10">
@@ -204,6 +247,7 @@ export function AttractionCodeExperience() {
           </button>
         </div>
       </GlassPanel>
+    </div>
     </div>
   );
 }

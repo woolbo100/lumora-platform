@@ -61,13 +61,16 @@ export function RelationshipPatternExperience() {
   }, []);
 
   const totalQuestions = relationshipPatternQuestions.length;
-  const currentQuestion =
-    relationshipPatternQuestions[Math.min(state.currentIndex, totalQuestions - 1)];
-  const progress = Math.min(((Math.min(state.currentIndex, totalQuestions - 1) + 1) / totalQuestions) * 100, 100);
-  const selectedOption = currentQuestion
-    ? getSelectedRelationshipPatternOption(state.answers, currentQuestion.id)
-    : undefined;
   const hasCompletedResult = Boolean(state.completed && state.resultType);
+  const displayIndex = hasCompletedResult
+    ? 0
+    : Math.min(state.currentIndex, totalQuestions - 1);
+  const currentQuestion = relationshipPatternQuestions[displayIndex];
+  const progress = Math.min(((displayIndex + 1) / totalQuestions) * 100, 100);
+  const selectedOption =
+    !hasCompletedResult && currentQuestion
+      ? getSelectedRelationshipPatternOption(state.answers, currentQuestion.id)
+      : undefined;
 
   function persist(nextState: RelationshipPatternRuntimeState) {
     setState(nextState);
@@ -79,15 +82,22 @@ export function RelationshipPatternExperience() {
     option: RelationshipPatternOption,
   ) {
     const baseAnswers = hasCompletedResult ? {} : state.answers;
-    const baseIndex = hasCompletedResult ? 0 : state.currentIndex;
-    const nextAnswers = {
+    const nextAnswers: RelationshipPatternAnswerMap = {
       ...baseAnswers,
       [questionId]: option,
     };
+    const unansweredIndex = relationshipPatternQuestions.findIndex(
+      (q) => nextAnswers[q.id] === undefined,
+    );
+    const completed = unansweredIndex === -1;
     const nextResult = calculateRelationshipPatternResult(nextAnswers);
-    const completed = Object.keys(nextAnswers).length >= totalQuestions;
+    const nextIndex = completed
+      ? totalQuestions
+      : displayIndex + 1 < totalQuestions
+        ? displayIndex + 1
+        : unansweredIndex;
     const nextState: RelationshipPatternRuntimeState = {
-      currentIndex: Math.min(baseIndex + 1, totalQuestions),
+      currentIndex: nextIndex,
       answers: nextAnswers,
       resultType: completed ? nextResult.topType : null,
       completed,
@@ -101,9 +111,12 @@ export function RelationshipPatternExperience() {
   }
 
   function moveToPreviousQuestion() {
+    if (hasCompletedResult) {
+      return;
+    }
     persist({
       ...state,
-      currentIndex: Math.max(state.currentIndex - 1, 0),
+      currentIndex: Math.max(displayIndex - 1, 0),
       completed: false,
     });
   }
@@ -216,7 +229,7 @@ export function RelationshipPatternExperience() {
           <div className="flex items-center justify-between text-sm text-white/65">
             <span>진행률</span>
             <span>
-              {Math.min(state.currentIndex + 1, totalQuestions)} / {totalQuestions}
+              {displayIndex + 1} / {totalQuestions}
             </span>
           </div>
           <div className="h-2 rounded-full bg-white/10">

@@ -7,6 +7,7 @@ import type { TarotCategoryKey } from "@/data/tarotCards";
 import { trackLumoraEvent } from "@/lib/analytics";
 import {
   BAEKDOHWA_PRODUCTS,
+  buildBaekdohwaBrandUrl,
   buildBaekdohwaUrl,
   resolveTestResultCta,
   type LumoraTestKey,
@@ -32,11 +33,19 @@ export function BaekdohwaResultCta({
 
   const config = resolveTestResultCta(testKey, { tarotCategory });
   const primaryProduct = config ? BAEKDOHWA_PRODUCTS[config.primaryProductKey] : null;
+  const brandCampaign =
+    testKey === "tarot" && tarotCategory
+      ? `tarot_${tarotCategory}_brand_cta`
+      : `${testKey}_brand_cta`;
+  const brandContent =
+    testKey === "tarot" && tarotCategory ? `tarot_${tarotCategory}` : testKey;
 
   useEffect(() => {
-    if (!config || !primaryProduct) return;
     const node = containerRef.current;
     if (!node || impressionTrackedRef.current) return;
+
+    const productKey = primaryProduct?.key ?? "brand_home";
+    const campaign = config?.campaign ?? brandCampaign;
 
     const fireImpression = () => {
       if (impressionTrackedRef.current) return;
@@ -45,15 +54,15 @@ export function BaekdohwaResultCta({
         "baekdohwa_cta_impression",
         {
           test_key: testKey,
-          product_key: primaryProduct.key,
-          campaign: config.campaign,
+          product_key: productKey,
+          campaign,
           placement,
           utm_medium: "test_result",
-          utm_campaign: config.campaign,
-          utm_content: testKey,
+          utm_campaign: campaign,
+          utm_content: brandContent,
           ...(tarotCategory ? { tarot_category: tarotCategory } : {}),
         },
-        { dedupeKey: `cta_imp:test:${testKey}:${config.campaign}:${placement}` },
+        { dedupeKey: `cta_imp:test:${testKey}:${campaign}:${placement}` },
       );
     };
 
@@ -74,10 +83,65 @@ export function BaekdohwaResultCta({
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [config, placement, primaryProduct, tarotCategory, testKey]);
+  }, [brandCampaign, brandContent, config, placement, primaryProduct, tarotCategory, testKey]);
 
   if (!config || !primaryProduct) {
-    return null;
+    const brandHref = buildBaekdohwaBrandUrl({
+      medium: "test_result",
+      campaign: brandCampaign,
+      content: brandContent,
+    });
+
+    const handleBrandClick = () => {
+      trackLumoraEvent("baekdohwa_cta_click", {
+        test_key: testKey,
+        product_key: "brand_home",
+        campaign: brandCampaign,
+        placement,
+        utm_medium: "test_result",
+        utm_campaign: brandCampaign,
+        utm_content: brandContent,
+        ...(tarotCategory ? { tarot_category: tarotCategory } : {}),
+      });
+    };
+
+    return (
+      <div ref={containerRef} className={`w-full ${className}`}>
+        <a
+          href={brandHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          referrerPolicy="no-referrer"
+          onClick={handleBrandClick}
+          className="group block w-full"
+        >
+          <GlassPanel
+            variant="plum"
+            className="result-panel-glow aurora-hover-surface aurora-hover-soft p-6 transition duration-300 hover:-translate-y-1 hover:border-[rgba(216,193,154,0.42)] sm:p-8"
+          >
+            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+              <div className="space-y-2 text-left">
+                <span className="inline-flex text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-label)]">
+                  BAEKDOHWA · 백도화
+                </span>
+                <h3 className="break-keep font-display text-2xl text-[#FCF8F3] sm:text-[1.75rem]">
+                  나를 이해하고, 사랑의 방향을 다시 쓰다.
+                </h3>
+                <p className="max-w-2xl break-keep text-sm leading-7 text-[#EFE7DC] sm:text-base">
+                  오늘의 감정과 내면의 기록을 넘어, 내 기질과 반복되는 관계의 기준을 백도화에서 더 깊이 살펴보세요.
+                </p>
+              </div>
+              <div className="shrink-0">
+                <span className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-[var(--color-label)] transition duration-300 group-hover:translate-x-1 group-hover:text-[#F2DEC0]">
+                  백도화 심층 리포트 보기
+                  <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </div>
+          </GlassPanel>
+        </a>
+      </div>
+    );
   }
 
   const primaryHref = buildBaekdohwaUrl({

@@ -53,12 +53,16 @@ export function AttachmentCodeExperience() {
   }, []);
 
   const totalQuestions = attachmentQuestions.length;
-  const currentQuestion = attachmentQuestions[Math.min(state.currentIndex, totalQuestions - 1)];
-  const progress = Math.min(((Math.min(state.currentIndex, totalQuestions - 1) + 1) / totalQuestions) * 100, 100);
-  const selectedOption = currentQuestion
-    ? getSelectedAttachmentOption(state.answers, currentQuestion.id)
-    : undefined;
   const hasCompletedResult = Boolean(state.completed && state.resultType);
+  const displayIndex = hasCompletedResult
+    ? 0
+    : Math.min(state.currentIndex, totalQuestions - 1);
+  const currentQuestion = attachmentQuestions[displayIndex];
+  const progress = Math.min(((displayIndex + 1) / totalQuestions) * 100, 100);
+  const selectedOption =
+    !hasCompletedResult && currentQuestion
+      ? getSelectedAttachmentOption(state.answers, currentQuestion.id)
+      : undefined;
 
   function persist(nextState: AttachmentRuntimeState) {
     setState(nextState);
@@ -67,15 +71,22 @@ export function AttachmentCodeExperience() {
 
   function handleSelectOption(questionId: number, option: AttachmentOption) {
     const baseAnswers = hasCompletedResult ? {} : state.answers;
-    const baseIndex = hasCompletedResult ? 0 : state.currentIndex;
-    const nextAnswers = {
+    const nextAnswers: AttachmentAnswerMap = {
       ...baseAnswers,
       [questionId]: option,
     };
+    const unansweredIndex = attachmentQuestions.findIndex(
+      (q) => nextAnswers[q.id] === undefined,
+    );
+    const completed = unansweredIndex === -1;
     const nextResult = calculateAttachmentResult(nextAnswers);
-    const completed = Object.keys(nextAnswers).length >= totalQuestions;
+    const nextIndex = completed
+      ? totalQuestions
+      : displayIndex + 1 < totalQuestions
+        ? displayIndex + 1
+        : unansweredIndex;
     const nextState: AttachmentRuntimeState = {
-      currentIndex: Math.min(baseIndex + 1, totalQuestions),
+      currentIndex: nextIndex,
       answers: nextAnswers,
       resultType: completed ? nextResult.topType : null,
       completed,
@@ -89,9 +100,12 @@ export function AttachmentCodeExperience() {
   }
 
   function moveToPreviousQuestion() {
+    if (hasCompletedResult) {
+      return;
+    }
     persist({
       ...state,
-      currentIndex: Math.max(state.currentIndex - 1, 0),
+      currentIndex: Math.max(displayIndex - 1, 0),
       completed: false,
     });
   }
@@ -204,7 +218,7 @@ export function AttachmentCodeExperience() {
           <div className="flex items-center justify-between text-sm text-white/65">
             <span>진행도</span>
             <span>
-              {Math.min(state.currentIndex + 1, totalQuestions)} / {totalQuestions}
+              {displayIndex + 1} / {totalQuestions}
             </span>
           </div>
           <div className="h-2 rounded-full bg-white/10">

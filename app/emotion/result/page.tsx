@@ -334,6 +334,39 @@ export default async function EmotionResultPage({ searchParams }: EmotionResultP
         resultSummary={`감지된 감정: ${emotionLabel}, 강도: ${result.intensity}단계`}
         hubUrl="/emotion"
         restartUrl="/emotion/start"
+        nextSection={
+          <GlassPanel className="result-panel-glow p-6 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--color-label)]">
+              NEXT READING
+            </p>
+            <h3 className="mt-2 font-display text-2xl text-[var(--foreground)] sm:text-3xl">
+              함께 보면 좋은 무료 테스트
+            </h3>
+            <p className="mt-2.5 max-w-2xl text-sm leading-7 text-[var(--foreground-soft)]">
+              오늘의 감정을 정리했다면, 이 감정이 관계와 매력에서는 어떻게 나타나는지도 확인해 보세요.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                href="/aura-code"
+                className="lumora-inner-card inline-flex rounded-full border px-5 py-2.5 text-sm font-semibold text-[var(--color-emphasis)] transition hover:text-[var(--foreground)]"
+              >
+                오라코드 보기 →
+              </Link>
+              <Link
+                href="/attachment-code"
+                className="lumora-inner-card inline-flex rounded-full border px-5 py-2.5 text-sm font-semibold text-[var(--color-emphasis)] transition hover:text-[var(--foreground)]"
+              >
+                애착유형 코드 보기 →
+              </Link>
+              <Link
+                href="/relationship-pattern"
+                className="lumora-inner-card inline-flex rounded-full border px-5 py-2.5 text-sm font-semibold text-[var(--color-emphasis)] transition hover:text-[var(--foreground)]"
+              >
+                연애패턴 코드 보기 →
+              </Link>
+            </div>
+          </GlassPanel>
+        }
       />
     </main>
   );

@@ -6,6 +6,7 @@ import { CTAButton } from "@/components/shared/CTAButton";
 import { GlassPanel } from "@/components/shared/GlassPanel";
 import { ServiceCard } from "@/components/shared/ServiceCard";
 import { services } from "@/data/services";
+import { buildBaekdohwaBrandUrl } from "@/lib/baekdohwa-funnel";
 import { createPublicPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPublicPageMetadata({
@@ -93,7 +94,11 @@ export default function Home() {
 
         <div className="mt-6">
           <a
-            href="https://www.baekdohwa.com/"
+            href={buildBaekdohwaBrandUrl({
+              medium: "home",
+              campaign: "home_brand_card",
+              content: "home",
+            })}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="백도화 공식 홈페이지 새 탭으로 열기"

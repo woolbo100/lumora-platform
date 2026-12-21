@@ -62,11 +62,17 @@ export function AuraTestClient({ embedded = false }: AuraTestClientProps) {
     setState(getInitialState());
   }, []);
 
-  const currentQuestion = auraQuestions[Math.min(state.currentIndex, auraQuestions.length - 1)];
-  const progress = ((Math.min(state.currentIndex, auraQuestions.length - 1) + 1) / auraQuestions.length) * 100;
-  const selectedValue = currentQuestion ? state.answers[currentQuestion.id] : undefined;
-  const hasProgress = Object.keys(state.answers).length > 0;
   const hasCompletedResult = Boolean(state.completed && state.result);
+  const displayIndex = hasCompletedResult
+    ? 0
+    : Math.min(state.currentIndex, auraQuestions.length - 1);
+  const currentQuestion = auraQuestions[displayIndex];
+  const progress = ((displayIndex + 1) / auraQuestions.length) * 100;
+  const selectedValue =
+    !hasCompletedResult && currentQuestion
+      ? state.answers[currentQuestion.id]
+      : undefined;
+  const hasProgress = Object.keys(state.answers).length > 0;
 
   function persist(nextState: RuntimeState) {
     setState(nextState);
@@ -79,16 +85,23 @@ export function AuraTestClient({ embedded = false }: AuraTestClientProps) {
     }
 
     const baseAnswers = hasCompletedResult ? {} : state.answers;
-    const baseIndex = hasCompletedResult ? 0 : state.currentIndex;
-    const nextAnswers = {
+    const nextAnswers: AuraAnswers = {
       ...baseAnswers,
       [currentQuestion.id]: value,
     };
-    const completed = Object.keys(nextAnswers).length >= auraQuestions.length;
+    const unansweredIndex = auraQuestions.findIndex(
+      (q) => nextAnswers[q.id] === undefined,
+    );
+    const completed = unansweredIndex === -1;
     const computed = completed ? calculateAuraResult(nextAnswers) : null;
+    const nextIndex = completed
+      ? auraQuestions.length
+      : displayIndex + 1 < auraQuestions.length
+        ? displayIndex + 1
+        : unansweredIndex;
 
     persist({
-      currentIndex: Math.min(baseIndex + 1, auraQuestions.length),
+      currentIndex: nextIndex,
       answers: nextAnswers,
       result: computed,
       completed,
@@ -100,9 +113,12 @@ export function AuraTestClient({ embedded = false }: AuraTestClientProps) {
   }
 
   function goPrev() {
+    if (hasCompletedResult) {
+      return;
+    }
     persist({
       ...state,
-      currentIndex: Math.max(0, state.currentIndex - 1),
+      currentIndex: Math.max(0, displayIndex - 1),
       completed: false,
     });
   }
@@ -204,7 +220,7 @@ export function AuraTestClient({ embedded = false }: AuraTestClientProps) {
           <div className="flex items-center justify-between text-sm text-white/65">
             <span>진행률</span>
             <span>
-              {Math.min(state.currentIndex + 1, auraQuestions.length)} / {auraQuestions.length}
+              {displayIndex + 1} / {auraQuestions.length}
             </span>
           </div>
           <div className="h-2 rounded-full bg-white/10">

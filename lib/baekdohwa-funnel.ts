@@ -26,7 +26,7 @@ export type LumoraTestKey =
   | "dream"
   | "emotion";
 
-export type BaekdohwaUtmMedium = "test_result" | "blog";
+export type BaekdohwaUtmMedium = "test_result" | "blog" | "home";
 
 export type BaekdohwaProduct = {
   key: BaekdohwaProductKey;
@@ -166,6 +166,24 @@ export function buildBaekdohwaUrl(params: {
   }
 
   const url = new URL(product.path, BAEKDOHWA_ORIGIN);
+  url.searchParams.set("utm_source", "lumora");
+  url.searchParams.set("utm_medium", params.medium);
+  url.searchParams.set("utm_campaign", sanitizeUtmValue(params.campaign));
+  url.searchParams.set("utm_content", sanitizeUtmValue(params.content));
+
+  return url.toString();
+}
+
+/**
+ * 백도화 브랜드 홈 연결용 UTM 링크 생성기
+ * (메인 페이지 및 직접 매칭 상품이 없는 테스트의 간결한 브랜드 안내 카드용)
+ */
+export function buildBaekdohwaBrandUrl(params: {
+  medium: BaekdohwaUtmMedium;
+  campaign: string;
+  content: string;
+}): string {
+  const url = new URL("/", BAEKDOHWA_ORIGIN);
   url.searchParams.set("utm_source", "lumora");
   url.searchParams.set("utm_medium", params.medium);
   url.searchParams.set("utm_campaign", sanitizeUtmValue(params.campaign));

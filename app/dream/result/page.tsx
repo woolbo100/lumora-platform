@@ -157,6 +157,39 @@ export default async function DreamResultPage({ searchParams }: DreamResultPageP
         resultSummary={result.summary}
         hubUrl="/dream"
         restartUrl="/dream/start"
+        nextSection={
+          <GlassPanel className="result-panel-glow p-6 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--color-label)]">
+              NEXT READING
+            </p>
+            <h3 className="mt-2 font-display text-2xl text-[var(--foreground)] sm:text-3xl">
+              함께 보면 좋은 무료 테스트
+            </h3>
+            <p className="mt-2.5 max-w-2xl text-sm leading-7 text-[var(--foreground-soft)]">
+              무의식이 보낸 꿈의 상징을 읽었다면, 지금 내 감정과 관계의 흐름도 함께 살펴보세요.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                href="/aura-code"
+                className="lumora-inner-card inline-flex rounded-full border px-5 py-2.5 text-sm font-semibold text-[var(--color-emphasis)] transition hover:text-[var(--foreground)]"
+              >
+                오라코드 보기 →
+              </Link>
+              <Link
+                href="/attachment-code"
+                className="lumora-inner-card inline-flex rounded-full border px-5 py-2.5 text-sm font-semibold text-[var(--color-emphasis)] transition hover:text-[var(--foreground)]"
+              >
+                애착유형 코드 보기 →
+              </Link>
+              <Link
+                href="/tarot"
+                className="lumora-inner-card inline-flex rounded-full border px-5 py-2.5 text-sm font-semibold text-[var(--color-emphasis)] transition hover:text-[var(--foreground)]"
+              >
+                타로 리딩 보기 →
+              </Link>
+            </div>
+          </GlassPanel>
+        }
       />
     </main>
   );

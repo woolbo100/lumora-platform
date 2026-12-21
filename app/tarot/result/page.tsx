@@ -129,6 +129,41 @@ export default async function TarotResultPage(
         resultSummary={`선택한 카드: ${selectedCards.map((c) => c.nameKr).join(", ")}`}
         hubUrl="/tarot"
         restartUrl={`/tarot/select?category=${category}`}
+        nextSection={
+          category === "inner-self" || category === "daily-message" ? (
+            <GlassPanel className="result-panel-glow p-6 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--color-label)]">
+                NEXT READING
+              </p>
+              <h3 className="mt-2 font-display text-2xl text-[var(--foreground)] sm:text-3xl">
+                함께 보면 좋은 무료 테스트
+              </h3>
+              <p className="mt-2.5 max-w-2xl text-sm leading-7 text-[var(--foreground-soft)]">
+                오늘의 타로 메시지 너머, 내 타고난 성향과 관계 패턴까지 함께 살펴보세요.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href="/saju"
+                  className="lumora-inner-card inline-flex rounded-full border px-5 py-2.5 text-sm font-semibold text-[var(--color-emphasis)] transition hover:text-[var(--foreground)]"
+                >
+                  선천코드 사주 보기 →
+                </Link>
+                <Link
+                  href="/aura-code"
+                  className="lumora-inner-card inline-flex rounded-full border px-5 py-2.5 text-sm font-semibold text-[var(--color-emphasis)] transition hover:text-[var(--foreground)]"
+                >
+                  오라코드 보기 →
+                </Link>
+                <Link
+                  href="/relationship-pattern"
+                  className="lumora-inner-card inline-flex rounded-full border px-5 py-2.5 text-sm font-semibold text-[var(--color-emphasis)] transition hover:text-[var(--foreground)]"
+                >
+                  연애패턴 코드 보기 →
+                </Link>
+              </div>
+            </GlassPanel>
+          ) : undefined
+        }
       />
     </main>
   );
